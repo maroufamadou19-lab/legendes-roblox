@@ -21,7 +21,7 @@ page.on("pageerror", error => console.error("[pageerror]", error.message));
 try {
   console.log("Opening Ara Studio for the five-scene French pilot.");
   await page.goto("https://ara3dgen.com/studio/#demo", { waitUntil: "domcontentloaded", timeout: 120000 });
-  await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
+  await page.waitForFunction(() => !!window.studio, null, { timeout: 180000 });
 
   // Dismiss the first-run tour through its own UI handler. Do not remove
   // the dialog node: Ara Studio may call showModal() on it again internally.
@@ -31,7 +31,7 @@ try {
     const tour = document.querySelector("#studio-tour");
     const button = document.querySelector("#load-project");
     return !!button && !button.disabled && (!tour || !tour.open);
-  }, { timeout: 30000 });
+  }, null, { timeout: 30000 });
 
   console.log("Importing pilot through Ara Studio #project-file and observing its real import result.");
   const projectInput = page.locator("#project-file");
@@ -70,12 +70,12 @@ try {
     if (summary.trim() !== "Every line has a voice") {
       console.log(`Scene ${index + 1}: ${summary.trim()}. Starting local voice generation.`);
       await page.locator("#sound-generate-all").click();
-      await page.waitForFunction(() => document.querySelector("#sound-generation-summary")?.textContent?.trim() === "Every line has a voice", { timeout: 2700000 });
+      await page.waitForFunction(() => document.querySelector("#sound-generation-summary")?.textContent?.trim() === "Every line has a voice", null, { timeout: 2700000 });
     }
     await page.locator("#sound-close").click();
     console.log(`Scene ${index + 1}/5: French dialogue ready.`);
   }
-  await page.waitForFunction(() => window.studio.film.every(scene => scene.audio.speech.every(line => !!line.asset)), { timeout: 60000 });
+  await page.waitForFunction(() => window.studio.film.every(scene => scene.audio.speech.every(line => !!line.asset)), null, { timeout: 60000 });
 
   console.log("Preparing 720p MP4 export.");
   await page.getByRole("button", { name: /Export film/i }).click();
@@ -84,13 +84,13 @@ try {
   await page.waitForFunction(() => {
     const button = document.querySelector("#start-export");
     return button && !button.disabled;
-  }, { timeout: 60000 });
+  }, null, { timeout: 60000 });
   console.log("Starting five-minute / 9,000-frame MP4 render.");
   await page.locator("#start-export").click();
   await page.waitForFunction(() => {
     const link = document.querySelector("#download-film");
     return link && !link.hidden && link.href.startsWith("blob:");
-  }, { timeout: 6600000 });
+  }, null, { timeout: 6600000 });
   const downloadPromise = page.waitForEvent("download", { timeout: 120000 });
   await page.locator("#download-film").click();
   const download = await downloadPromise;
