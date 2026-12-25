@@ -25,13 +25,17 @@ try {
   console.log("Opening Ara Studio with the five-scene French pilot:", studioUrl);
   await page.goto(studioUrl, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
-  await page.keyboard.press("Escape").catch(() => {});
-  console.log("Ara Studio ready. Importing the project through its documented Open control.");
+  // The first-run Quick Tour overlays the toolbar and can prevent the Open action.
+  const skipTour = page.getByText("Skip tour", { exact: true });
+  if (await skipTour.count()) await skipTour.click({ timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1000);
+  console.log("Ara Studio ready. Importing the project through its Open control.");
   const projectFile = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), filmPath);
-  const fileInput = page.locator('input[type="file"]').first();
-  await fileInput.waitFor({ state: "attached", timeout: 60000 });
-  await fileInput.setInputFiles(projectFile);
-  console.log("Project JSON supplied directly to Ara Studio file input.");
+  const chooserPromise = page.waitForEvent("filechooser", { timeout: 30000 });
+  await page.getByRole("button", { name: /^Open$/i }).click({ timeout: 30000 });
+  const chooser = await chooserPromise;
+  await chooser.setFiles(projectFile);
+  console.log("Project JSON selected through Ara Studio Open dialog.");
   await page.waitForFunction(() => Array.isArray(window.studio?.film) && window.studio.film.length === 5, { timeout: 300000 });
   console.log("Ara Studio imported the five-scene pilot. Visible buttons:", await page.locator("button").allTextContents());
   console.log("Studio page title:", await page.title());
