@@ -1,0 +1,209 @@
+{
+  "kind": "ara-studio",
+  "version": 2,
+  "title": "Légendes Roblox — Nox : le réveil (séquence test)",
+  "template": "classroom",
+  "actors": [
+    {
+      "id": "nox",
+      "preset": "The Soldier",
+      "newFace": 17,
+      "params": {
+        "name": "Nox",
+        "ageYears": 18,
+        "gender": 1,
+        "height": 0.56,
+        "weight": 0.48,
+        "muscle": 0.28,
+        "hairColor": "#171923",
+        "outfitTint": "#202735",
+        "expression": "sad",
+        "weapon": "none",
+        "vehicle": "none"
+      },
+      "detail": "high",
+      "x": -1.2,
+      "y": 0,
+      "z": 1.2,
+      "yaw": 0,
+      "beats": [
+        {
+          "clip": "idle",
+          "duration": 5,
+          "move": false,
+          "expression": "sad"
+        },
+        {
+          "clip": "look_around",
+          "duration": 4,
+          "move": false,
+          "expression": "sad"
+        },
+        {
+          "clip": "talk",
+          "duration": 4,
+          "move": false,
+          "expression": "determined"
+        },
+        {
+          "clip": "run",
+          "duration": 4,
+          "move": true,
+          "expression": "determined"
+        },
+        {
+          "clip": "idle",
+          "duration": 5,
+          "move": false,
+          "expression": "determined"
+        }
+      ]
+    },
+    {
+      "id": "kairo",
+      "preset": "The Soldier",
+      "newFace": 29,
+      "params": {
+        "name": "Kaïro",
+        "ageYears": 18,
+        "gender": 1,
+        "height": 0.55,
+        "weight": 0.5,
+        "muscle": 0.42,
+        "hairColor": "#111014",
+        "outfitTint": "#651d2b",
+        "expression": "angry",
+        "weapon": "none",
+        "vehicle": "none"
+      },
+      "detail": "high",
+      "x": 1.2,
+      "y": 0,
+      "z": 0.7,
+      "yaw": 180,
+      "beats": [
+        {
+          "clip": "laugh",
+          "duration": 5,
+          "move": false,
+          "expression": "laughing"
+        },
+        {
+          "clip": "talk",
+          "duration": 5,
+          "move": false,
+          "expression": "angry"
+        },
+        {
+          "clip": "punch_combo",
+          "duration": 3,
+          "move": false,
+          "expression": "angry"
+        }
+      ]
+    },
+    {
+      "id": "maya",
+      "preset": "The Adventurer",
+      "newFace": 41,
+      "params": {
+        "name": "Maya",
+        "ageYears": 18,
+        "gender": 0.25,
+        "height": 0.49,
+        "weight": 0.46,
+        "hairColor": "#57321f",
+        "outfitTint": "#496b83",
+        "expression": "determined",
+        "weapon": "none",
+        "vehicle": "none"
+      },
+      "detail": "high",
+      "x": -2.1,
+      "y": 0,
+      "z": 0.2,
+      "yaw": 35,
+      "beats": [
+        {
+          "clip": "walk",
+          "duration": 4,
+          "move": true,
+          "expression": "determined"
+        },
+        {
+          "clip": "talk",
+          "duration": 4,
+          "move": false,
+          "expression": "happy"
+        }
+      ]
+    },
+    {
+      "id": "director",
+      "preset": "Businesswoman",
+      "newFace": 53,
+      "params": {
+        "name": "La Directrice",
+        "ageYears": 48,
+        "gender": 0.2,
+        "hairColor": "#30231e",
+        "outfitTint": "#242a3a",
+        "expression": "serious",
+        "weapon": "none",
+        "vehicle": "none"
+      },
+      "detail": "high",
+      "x": 3,
+      "y": 0,
+      "z": -2.2,
+      "yaw": 180,
+      "beats": [
+        {
+          "clip": "talk",
+          "duration": 4,
+          "move": false,
+          "expression": "afraid"
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "duration": 5,
+      "shot": "wide",
+      "target": "all"
+    },
+    {
+      "duration": 5,
+      "shot": "medium",
+      "target": "kairo"
+    },
+    {
+      "duration": 5,
+      "shot": "medium",
+      "target": "maya"
+    },
+    {
+      "duration": 5,
+      "shot": "close",
+      "target": "nox"
+    },
+    {
+      "duration": 5,
+      "shot": "wide",
+      "target": "all"
+    }
+  ],
+  "camera": "dolly",
+  "view": {
+    "azimuth": -18,
+    "elevation": 7,
+    "zoom": 1.12
+  },
+  "aspect": "landscape",
+  "caption": false,
+  "texts": [],
+  "audio": {
+    "muted": true
+  }
+}
