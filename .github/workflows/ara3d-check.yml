@@ -7,6 +7,7 @@ on:
     paths:
       - 'production/characters/**'
       - 'production/films/**'
+      - 'production/scripts/**'
       - '.github/workflows/ara3d-check.yml'
   workflow_dispatch:
     inputs:
