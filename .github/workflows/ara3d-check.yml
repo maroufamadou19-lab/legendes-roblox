@@ -117,7 +117,7 @@ jobs:
         run: |
           cd production
           npm install --no-package-lock --no-audit --no-fund
-          npx playwright install chrome
+          google-chrome --version
           cd ..
 
       - name: Rendre le film et exporter le MP4
