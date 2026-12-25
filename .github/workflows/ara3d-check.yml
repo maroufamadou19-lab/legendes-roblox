@@ -103,7 +103,7 @@ jobs:
     name: Exporter le pilote en MP4 avec Ara Studio
     needs: build-cast
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
