@@ -7,7 +7,7 @@ const repo = "legendes-roblox";
 const ref = process.env.GITHUB_SHA || "main";
 const filmPath = "production/films/episode-pilote-5-scenes.ara-studio.json";
 const filmUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${filmPath}`;
-const studioUrl = `https://ara3dgen.com/studio/#demo&src=${filmUrl}`;
+const studioUrl = `https://ara3dgen.com/studio/#src=${filmUrl}&demo`;
 const output = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), "dist/video/legendes-roblox-pilote-720p.mp4");
 
 await mkdir(resolve(output, ".."), { recursive: true });
@@ -25,15 +25,13 @@ try {
   console.log("Opening Ara Studio with the five-scene French pilot:", studioUrl);
   await page.goto(studioUrl, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
-  await page.keyboard.press("Escape"); // Dismiss Ara Studio first-visit tour if it appears.
-  await page.waitForFunction(() => document.body.innerText.includes("Export film"), { timeout: 180000 });
-  console.log("Ara Studio interface detected. Visible buttons:", await page.locator("button").allTextContents());
+  await page.getByRole("button", { name: /Skip tour/i }).click({ timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(() => Array.isArray(window.studio?.film) && window.studio.film.length === 5, { timeout: 300000 });
+  console.log("Ara Studio imported the five-scene pilot. Visible buttons:", await page.locator("button").allTextContents());
   console.log("Studio page title:", await page.title());
-  await page.waitForFunction(() => !!window.studio?.ready && window.studio?.film?.length === 5, { timeout: 300000 });
   console.log("Ara Studio loaded all five scenes. Generating the 24 French dialogue lines with Ara's free on-device voices.");
   for (let index = 0; index < 5; index++) {
     await page.evaluate(async i => { await window.studio.showScene(i); }, index);
-    await page.waitForFunction(() => !!window.studio?.ready, { timeout: 180000 });
     await page.locator("#open-sound").click();
     await page.locator("#sound-generate-all").waitFor({ state: "visible", timeout: 30000 });
     const summary = await page.locator("#sound-generation-summary").innerText();
