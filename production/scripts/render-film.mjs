@@ -33,19 +33,29 @@ try {
   await page.goto("https://ara3dgen.com/studio/#demo", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
 
-  // Dismiss onboarding using the same keyboard/UI controls as a human operator.
-  const tour = page.locator("#studio-tour");
-  if (await tour.count() && await tour.isVisible()) {
-    await page.keyboard.press("Escape").catch(() => {});
-    await page.waitForTimeout(500);
-    if (await tour.isVisible().catch(() => false)) {
-      await tour.getByText("Skip tour", { exact: true }).click({ force: true, timeout: 15000 });
+  // Remove Ara Studio's first-run tour. In headless Chromium its native
+  // dialog can remain open after Escape/Skip and intercept every toolbar click.
+  await page.evaluate(() => {
+    const tour = document.querySelector("#studio-tour");
+    if (tour) {
+      try { if (tour.open && typeof tour.close === "function") tour.close(); } catch {}
+      tour.remove();
     }
-    await tour.waitFor({ state: "hidden", timeout: 30000 });
-  }
+    document.querySelectorAll("dialog[open]").forEach(dialog => {
+      if (dialog.id === "studio-tour") {
+        try { dialog.close(); } catch {}
+        dialog.remove();
+      }
+    });
+  });
+  await page.waitForFunction(() => {
+    const button = document.querySelector("#load-project");
+    const tour = document.querySelector("#studio-tour");
+    return !!button && !button.disabled && !tour?.isConnected;
+  }, { timeout: 30000 });
 
   console.log("Importing project via the browser File System Access API.");
-  await page.getByRole("button", { name: /^Open$/i }).click({ timeout: 30000 });
+  await page.locator("#load-project").click({ timeout: 30000 });
   await page.waitForFunction(() => Array.isArray(window.studio?.film) && window.studio.film.length === 5, { timeout: 300000 });
   console.log("Ara Studio imported all five scenes.");
 
