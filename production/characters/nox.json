@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ara3dgen.com/schemas/character.v1.json",
+  "kind": "ara-character",
+  "version": 1,
+  "preset": "The Soldier",
+  "newFace": 17,
+  "params": {
+    "name": "Nox",
+    "ageYears": 18,
+    "gender": 1,
+    "height": 0.56,
+    "weight": 0.48,
+    "muscle": 0.28,
+    "hairColor": "#171923",
+    "outfitTint": "#202735",
+    "expression": "determined",
+    "weapon": "none",
+    "vehicle": "none"
+  }
+}
