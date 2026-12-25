@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ara3dgen.com/schemas/character.v1.json",
+  "kind": "ara-character",
+  "version": 1,
+  "preset": "Businesswoman",
+  "newFace": 53,
+  "params": {
+    "name": "La Directrice",
+    "ageYears": 48,
+    "gender": 0.2,
+    "hairColor": "#30231e",
+    "outfitTint": "#242a3a",
+    "expression": "serious",
+    "weapon": "none",
+    "vehicle": "none"
+  }
+}
