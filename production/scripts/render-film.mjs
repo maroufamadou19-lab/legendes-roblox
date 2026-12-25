@@ -2,9 +2,6 @@ import { chromium } from "playwright";
 import { mkdir, stat, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const owner = "maroufamadou19-lab";
-const repo = "legendes-roblox";
-const ref = process.env.GITHUB_SHA || "main";
 const filmPath = "production/films/episode-pilote-5-scenes.ara-studio.json";
 const output = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), "dist/video/legendes-roblox-pilote-720p.mp4");
 const projectFile = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), filmPath);
@@ -37,9 +34,13 @@ try {
   console.log("Opening Ara Studio for the five-scene French pilot.");
   await page.goto("https://ara3dgen.com/studio/#demo", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
-  const skipTour = page.getByText("Skip tour", { exact: true });
-  if (await skipTour.count()) await skipTour.click({ timeout: 15000 }).catch(() => {});
-  await page.waitForTimeout(1000);
+
+  // The introductory native dialog can remain open even when its Skip control is present.
+  const tour = page.locator("#studio-tour");
+  if (await tour.count()) {
+    await tour.evaluate(dialog => { if (dialog.open) dialog.close(); });
+    await tour.waitFor({ state: "hidden", timeout: 15000 });
+  }
 
   console.log("Importing project via the browser File System Access API.");
   await page.getByRole("button", { name: /^Open$/i }).click({ timeout: 30000 });
