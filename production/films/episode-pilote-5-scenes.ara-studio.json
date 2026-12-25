@@ -12,7 +12,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": -1.1,
           "y": 0,
           "z": -4.6,
@@ -82,7 +82,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": 1.1,
           "y": 0,
           "z": -4.6,
@@ -152,7 +152,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "high",
+          "detail": "medium",
           "x": 0,
           "y": 0,
           "z": -3.8,
@@ -358,7 +358,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": 8.5,
           "y": 0,
           "z": -1.5,
@@ -428,7 +428,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": 14,
           "y": 0,
           "z": -1.5,
@@ -498,7 +498,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "high",
+          "detail": "medium",
           "x": 9.5,
           "y": 0,
           "z": 3.5,
@@ -704,7 +704,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": 8.5,
           "y": 0,
           "z": -1.5,
@@ -774,7 +774,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": 14,
           "y": 0,
           "z": -1.5,
@@ -844,7 +844,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "high",
+          "detail": "medium",
           "x": 9.5,
           "y": 0,
           "z": 3.5,
@@ -1050,7 +1050,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": -1.6,
           "y": 0,
           "z": 0.8,
@@ -1120,7 +1120,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": 1.6,
           "y": 0,
           "z": 0.6,
@@ -1190,7 +1190,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "high",
+          "detail": "medium",
           "x": -2.3,
           "y": 0,
           "z": 1.2,
@@ -1385,7 +1385,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "high",
+          "detail": "medium",
           "x": -0.5,
           "y": 0,
           "z": 1.2,
@@ -1455,7 +1455,7 @@
         {
           "id": "director",
           "preset": "Businesswoman",
-          "detail": "high",
+          "detail": "medium",
           "x": 2,
           "y": 0,
           "z": 1.2,
