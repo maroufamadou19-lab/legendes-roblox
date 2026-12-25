@@ -18,8 +18,6 @@ page.setDefaultTimeout(60000);
 page.on("console", message => { if (message.type() === "error") console.error("[browser]", message.text()); });
 page.on("pageerror", error => console.error("[pageerror]", error.message));
 
-// Ara Studio's Open control uses the File System Access API in Chromium.
-// Supply the checked-in project through that API instead of waiting for a native OS dialog.
 await page.addInitScript(({ text, filename }) => {
   Object.defineProperty(window, "showOpenFilePicker", {
     configurable: true,
@@ -35,11 +33,15 @@ try {
   await page.goto("https://ara3dgen.com/studio/#demo", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
 
-  // The introductory native dialog can remain open even when its Skip control is present.
+  // Dismiss onboarding using the same keyboard/UI controls as a human operator.
   const tour = page.locator("#studio-tour");
-  if (await tour.count()) {
-    await tour.evaluate(dialog => { if (dialog.open) dialog.close(); });
-    await tour.waitFor({ state: "hidden", timeout: 15000 });
+  if (await tour.count() && await tour.isVisible()) {
+    await page.keyboard.press("Escape").catch(() => {});
+    await page.waitForTimeout(500);
+    if (await tour.isVisible().catch(() => false)) {
+      await tour.getByText("Skip tour", { exact: true }).click({ force: true, timeout: 15000 });
+    }
+    await tour.waitFor({ state: "hidden", timeout: 30000 });
   }
 
   console.log("Importing project via the browser File System Access API.");
