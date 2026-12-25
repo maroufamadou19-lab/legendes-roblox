@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ara3dgen.com/schemas/character.v1.json",
+  "kind": "ara-character",
+  "version": 1,
+  "preset": "The Soldier",
+  "newFace": 29,
+  "params": {
+    "name": "Kaïro",
+    "ageYears": 18,
+    "gender": 1,
+    "height": 0.55,
+    "weight": 0.5,
+    "muscle": 0.42,
+    "hairColor": "#111014",
+    "outfitTint": "#651d2b",
+    "expression": "angry",
+    "weapon": "none",
+    "vehicle": "none"
+  }
+}
