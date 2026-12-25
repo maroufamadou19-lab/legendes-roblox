@@ -33,25 +33,14 @@ try {
   await page.goto("https://ara3dgen.com/studio/#demo", { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
 
-  // Remove Ara Studio's first-run tour. In headless Chromium its native
-  // dialog can remain open after Escape/Skip and intercept every toolbar click.
-  await page.evaluate(() => {
-    const tour = document.querySelector("#studio-tour");
-    if (tour) {
-      try { if (tour.open && typeof tour.close === "function") tour.close(); } catch {}
-      tour.remove();
-    }
-    document.querySelectorAll("dialog[open]").forEach(dialog => {
-      if (dialog.id === "studio-tour") {
-        try { dialog.close(); } catch {}
-        dialog.remove();
-      }
-    });
-  });
+  // Dismiss the first-run tour through its own UI handler. Do not remove
+  // the dialog node: Ara Studio may call showModal() on it again internally.
+  await page.waitForSelector("#studio-tour", { state: "visible", timeout: 30000 });
+  await page.locator("#studio-tour").getByText("Skip tour", { exact: true }).evaluate(el => el.click());
   await page.waitForFunction(() => {
-    const button = document.querySelector("#load-project");
     const tour = document.querySelector("#studio-tour");
-    return !!button && !button.disabled && !tour?.isConnected;
+    const button = document.querySelector("#load-project");
+    return !!button && !button.disabled && (!tour || !tour.open);
   }, { timeout: 30000 });
 
   console.log("Importing project via the browser File System Access API.");
