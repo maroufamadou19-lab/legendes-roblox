@@ -1,6 +1,9 @@
 name: Ara 3D - génération de personnage
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       detail:
@@ -20,6 +23,11 @@ concurrency:
   group: ara3d-generation-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  ARA3D_VERSION: 0.34.0
+  ARA3D_CACHE: ${{ github.workspace }}/.ara3d-cache
+  ARA3D_TELEMETRY: "0"
+
 jobs:
   generate-character:
     runs-on: ubuntu-latest
@@ -33,22 +41,28 @@ jobs:
         with:
           node-version: 22
 
+      - name: Mettre en cache les données Ara 3D
+        uses: actions/cache@v4
+        with:
+          path: .ara3d-cache
+          key: ara3d-data-${{ env.ARA3D_VERSION }}-${{ runner.os }}
+
       - name: Vérifier l'environnement
         run: |
           set -euxo pipefail
           node --version
           npm --version
-          npx --yes ara3d@0.34.0 --help
+          npx --yes "ara3d@${ARA3D_VERSION}" --version
 
       - name: Générer le personnage 3D de référence
         run: |
           set -euxo pipefail
           mkdir -p dist/characters
-          npx --yes ara3d@0.34.0 export \
+          npx --yes "ara3d@${ARA3D_VERSION}" export \
             --preset "The Soldier" \
             --animations idle,walk,run \
             --formats glb \
-            --detail "${{ inputs.detail }}" \
+            --detail "${{ inputs.detail || 'medium' }}" \
             --out dist/characters
 
       - name: Vérifier les fichiers générés
