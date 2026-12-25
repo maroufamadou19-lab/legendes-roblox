@@ -24,7 +24,9 @@ page.on("pageerror", error => console.error("[pageerror]", error.message));
 try {
   console.log("Opening Ara Studio with the five-scene French pilot:", studioUrl);
   await page.goto(studioUrl, { waitUntil: "domcontentloaded", timeout: 120000 });
-  await page.waitForFunction(() => !!window.studio && !!document.querySelector("#open-export"), { timeout: 180000 });
+  await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
+  await page.keyboard.press("Escape"); // Dismiss Ara Studio first-visit tour if it appears.
+  await page.waitForFunction(() => !!document.querySelector("#open-export"), { timeout: 60000 });
   await page.waitForFunction(() => !!window.studio?.ready && window.studio?.film?.length === 5, { timeout: 300000 });
   console.log("Ara Studio loaded all five scenes. Generating the 24 French dialogue lines with Ara's free on-device voices.");
   for (let index = 0; index < 5; index++) {
