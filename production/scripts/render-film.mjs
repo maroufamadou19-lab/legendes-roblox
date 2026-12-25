@@ -26,7 +26,9 @@ try {
   await page.goto(studioUrl, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
   await page.keyboard.press("Escape"); // Dismiss Ara Studio first-visit tour if it appears.
-  await page.waitForFunction(() => !!document.querySelector("#open-export"), { timeout: 60000 });
+  await page.waitForFunction(() => document.body.innerText.includes("Export film"), { timeout: 180000 });
+  console.log("Ara Studio interface detected. Visible buttons:", await page.locator("button").allTextContents());
+  console.log("Studio page title:", await page.title());
   await page.waitForFunction(() => !!window.studio?.ready && window.studio?.film?.length === 5, { timeout: 300000 });
   console.log("Ara Studio loaded all five scenes. Generating the 24 French dialogue lines with Ara's free on-device voices.");
   for (let index = 0; index < 5; index++) {
@@ -45,7 +47,7 @@ try {
   }
   await page.waitForFunction(() => window.studio.film.every(scene => scene.audio.speech.every(line => !!line.asset)), { timeout: 60000 });
   console.log("All dialogue is voiced. Preparing 720p MP4 export.");
-  await page.locator("#open-export").click();
+  await page.getByRole("button", { name: /Export film/i }).click();
   await page.locator("#resolution").waitFor({ state: "visible", timeout: 30000 });
   await page.locator("#resolution").selectOption("720");
   await page.waitForFunction(() => {
