@@ -96,3 +96,36 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+
+  render-mp4:
+    name: Exporter le pilote en MP4 avec Ara Studio
+    needs: build-cast
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer Playwright
+        run: |
+          npm install --prefix production --no-package-lock --no-audit --no-fund
+          npx --yes --prefix production playwright install --with-deps chrome
+
+      - name: Rendre le film et exporter le MP4
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+        run: node production/scripts/render-film.mjs
+
+      - name: Publier le MP4 final
+        uses: actions/upload-artifact@v4
+        with:
+          name: legendes-roblox-episode-pilote-mp4
+          path: dist/video/
+          if-no-files-found: error
+          retention-days: 7
