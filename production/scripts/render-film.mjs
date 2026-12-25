@@ -7,7 +7,7 @@ const repo = "legendes-roblox";
 const ref = process.env.GITHUB_SHA || "main";
 const filmPath = "production/films/episode-pilote-5-scenes.ara-studio.json";
 const filmUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${filmPath}`;
-const studioUrl = `https://ara3dgen.com/studio/#src=${filmUrl}&demo`;
+const studioUrl = "https://ara3dgen.com/studio/#demo";
 const output = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), "dist/video/legendes-roblox-pilote-720p.mp4");
 
 await mkdir(resolve(output, ".."), { recursive: true });
@@ -25,7 +25,12 @@ try {
   console.log("Opening Ara Studio with the five-scene French pilot:", studioUrl);
   await page.goto(studioUrl, { waitUntil: "domcontentloaded", timeout: 120000 });
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
-  await page.getByRole("button", { name: /Skip tour/i }).click({ timeout: 15000 }).catch(() => {});
+  await page.keyboard.press("Escape").catch(() => {});
+  console.log("Ara Studio ready. Importing the project through its documented Open control.");
+  const fileChooserPromise = page.waitForEvent("filechooser", { timeout: 30000 });
+  await page.getByRole("button", { name: /^Open$/i }).click();
+  const fileChooser = await fileChooserPromise;
+  await fileChooser.setFiles(resolve(process.env.GITHUB_WORKSPACE || process.cwd(), filmPath));
   await page.waitForFunction(() => Array.isArray(window.studio?.film) && window.studio.film.length === 5, { timeout: 300000 });
   console.log("Ara Studio imported the five-scene pilot. Visible buttons:", await page.locator("button").allTextContents());
   console.log("Studio page title:", await page.title());
