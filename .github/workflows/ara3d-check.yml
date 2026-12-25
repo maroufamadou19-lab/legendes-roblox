@@ -127,6 +127,15 @@ jobs:
           GITHUB_WORKSPACE: ${{ github.workspace }}
         run: node production/scripts/render-film.mjs
 
+      - name: Publier les diagnostics du navigateur
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legendes-roblox-diagnostics-navigateur
+          path: dist/video/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Publier le MP4 final
         uses: actions/upload-artifact@v4
         with:
