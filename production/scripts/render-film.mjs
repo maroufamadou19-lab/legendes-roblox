@@ -18,16 +18,6 @@ page.setDefaultTimeout(60000);
 page.on("console", message => { if (message.type() === "error") console.error("[browser]", message.text()); });
 page.on("pageerror", error => console.error("[pageerror]", error.message));
 
-await page.addInitScript(({ text, filename }) => {
-  Object.defineProperty(window, "showOpenFilePicker", {
-    configurable: true,
-    value: async () => [{
-      name: filename,
-      getFile: async () => new File([text], filename, { type: "application/json" })
-    }]
-  });
-}, { text: projectText, filename: "episode-pilote-5-scenes.ara-studio.json" });
-
 try {
   console.log("Opening Ara Studio for the five-scene French pilot.");
   await page.goto("https://ara3dgen.com/studio/#demo", { waitUntil: "domcontentloaded", timeout: 120000 });
@@ -43,9 +33,19 @@ try {
     return !!button && !button.disabled && (!tour || !tour.open);
   }, { timeout: 30000 });
 
-  console.log("Importing project via the browser File System Access API.");
-  await page.locator("#load-project").click({ timeout: 30000 });
-  await page.waitForFunction(() => Array.isArray(window.studio?.film) && window.studio.film.length === 5, { timeout: 300000 });
+  console.log("Importing project through Ara Studio's actual #project-file input.");
+  const projectInput = page.locator("#project-file");
+  await projectInput.setInputFiles({
+    name: "episode-pilote-5-scenes.ara-studio.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(projectText, "utf8")
+  });
+  await page.waitForFunction(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("ara.studio.project.v2") || "null");
+      return Array.isArray(saved?.scenes) && saved.scenes.length === 5;
+    } catch { return false; }
+  }, { timeout: 300000 });
   console.log("Ara Studio imported all five scenes.");
 
   console.log("Generating French dialogue with Ara's free on-device voices.");
