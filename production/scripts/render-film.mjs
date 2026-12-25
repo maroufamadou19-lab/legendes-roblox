@@ -27,10 +27,11 @@ try {
   await page.waitForFunction(() => !!window.studio, { timeout: 180000 });
   await page.keyboard.press("Escape").catch(() => {});
   console.log("Ara Studio ready. Importing the project through its documented Open control.");
-  const fileChooserPromise = page.waitForEvent("filechooser", { timeout: 30000 });
-  await page.getByRole("button", { name: /^Open$/i }).click();
-  const fileChooser = await fileChooserPromise;
-  await fileChooser.setFiles(resolve(process.env.GITHUB_WORKSPACE || process.cwd(), filmPath));
+  const projectFile = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), filmPath);
+  const fileInput = page.locator('input[type="file"]').first();
+  await fileInput.waitFor({ state: "attached", timeout: 60000 });
+  await fileInput.setInputFiles(projectFile);
+  console.log("Project JSON supplied directly to Ara Studio file input.");
   await page.waitForFunction(() => Array.isArray(window.studio?.film) && window.studio.film.length === 5, { timeout: 300000 });
   console.log("Ara Studio imported the five-scene pilot. Visible buttons:", await page.locator("button").allTextContents());
   console.log("Studio page title:", await page.title());
