@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ara3dgen.com/schemas/character.v1.json",
+  "kind": "ara-character",
+  "version": 1,
+  "preset": "The Adventurer",
+  "newFace": 41,
+  "params": {
+    "name": "Maya",
+    "ageYears": 18,
+    "gender": 0.25,
+    "height": 0.49,
+    "weight": 0.46,
+    "hairColor": "#57321f",
+    "outfitTint": "#496b83",
+    "expression": "determined",
+    "weapon": "none",
+    "vehicle": "none"
+  }
+}
