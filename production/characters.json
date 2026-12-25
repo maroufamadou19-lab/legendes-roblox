@@ -1,0 +1,42 @@
+{
+  "series": "Légendes Roblox",
+  "format": "cinematic 3D animation",
+  "aspect_ratio": "16:9",
+  "language": "fr-FR",
+  "characters": [
+    {
+      "id": "nox",
+      "role": "protagonist",
+      "visual": "Teenage Roblox-style humanoid, messy black hair, dark school uniform, reserved posture.",
+      "signature": "Blue energy aura, initially subtle and controlled.",
+      "personality": ["quiet", "observant", "determined"]
+    },
+    {
+      "id": "kairo",
+      "role": "rival",
+      "visual": "Teenage Roblox-style humanoid, spiky hair, black and red school uniform, confident stance.",
+      "signature": "Red energy aura.",
+      "personality": ["arrogant", "competitive", "provocative"]
+    },
+    {
+      "id": "maya",
+      "role": "ally",
+      "visual": "Teenage Roblox-style humanoid, brown hair, neat school uniform, expressive face.",
+      "signature": "Warm, reassuring presence.",
+      "personality": ["empathetic", "brave", "loyal"]
+    },
+    {
+      "id": "director",
+      "role": "mentor",
+      "visual": "Adult Roblox-style humanoid school director, formal dark clothing, composed expression.",
+      "signature": "Knows the history of Nox's power.",
+      "personality": ["serious", "enigmatic", "protective"]
+    }
+  ],
+  "production_constraints": {
+    "budget_eur": 0,
+    "paid_services": false,
+    "paid_credits": false,
+    "publishing_requires_user_approval": true
+  }
+}
