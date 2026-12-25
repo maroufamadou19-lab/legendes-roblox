@@ -1,0 +1,66 @@
+import { chromium } from "playwright";
+import { mkdir, stat } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const owner = "maroufamadou19-lab";
+const repo = "legendes-roblox";
+const ref = process.env.GITHUB_SHA || "main";
+const filmPath = "production/films/episode-pilote-5-scenes.ara-studio.json";
+const filmUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${filmPath}`;
+const studioUrl = `https://ara3dgen.com/studio/#src=${filmUrl}`;
+const output = resolve(process.env.GITHUB_WORKSPACE || process.cwd(), "dist/video/legendes-roblox-pilote-720p.mp4");
+
+await mkdir(resolve(output, ".."), { recursive: true });
+const browser = await chromium.launch({
+  channel: "chrome",
+  headless: true,
+  args: [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--enable-webgl",
+    "--ignore-gpu-blocklist",
+    "--use-gl=angle",
+    "--use-angle=swiftshader"
+  ]
+});
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+page.setDefaultTimeout(60000);
+page.on("console", message => {
+  if (message.type() === "error") console.error("[browser]", message.text());
+});
+page.on("pageerror", error => console.error("[pageerror]", error.message));
+
+try {
+  console.log("Opening Ara Studio with the five-scene French pilot:", studioUrl);
+  await page.goto(studioUrl, { waitUntil: "domcontentloaded", timeout: 120000 });
+  await page.waitForFunction(() => !!window.studio && !!document.querySelector("#open-export"), { timeout: 180000 });
+  await page.waitForFunction(() => window.studio?.ready === true && window.studio?.film?.length === 5, { timeout: 300000 });
+  console.log("Ara Studio loaded five scenes. Preparing 720p MP4 export.");
+  await page.waitForTimeout(8000);
+  await page.locator("#open-export").click();
+  await page.locator("#resolution").waitFor({ state: "visible", timeout: 30000 });
+  await page.locator("#resolution").selectOption("720");
+  await page.waitForFunction(() => {
+    const button = document.querySelector("#start-export");
+    return button && !button.disabled;
+  }, { timeout: 60000 });
+  console.log("Starting 5-minute / 9,000-frame MP4 render. This may take a while.");
+  await page.locator("#start-export").click();
+  await page.waitForFunction(() => {
+    const link = document.querySelector("#download-film");
+    return link && !link.hidden && link.href.startsWith("blob:");
+  }, { timeout: 6600000 });
+  console.log("Ara Studio finished rendering. Downloading the MP4 artifact.");
+  const downloadPromise = page.waitForEvent("download", { timeout: 120000 });
+  await page.locator("#download-film").click();
+  const download = await downloadPromise;
+  await download.saveAs(output);
+  const info = await stat(output);
+  if (info.size < 1000000) throw new Error(`The MP4 is unexpectedly small (${info.size} bytes).`);
+  console.log(`MP4_READY path=${output} bytes=${info.size}`);
+} catch (error) {
+  await page.screenshot({ path: "dist/video/render-failure.png", fullPage: true }).catch(() => {});
+  throw error;
+} finally {
+  await browser.close();
+}
