@@ -1,0 +1,1641 @@
+{
+  "kind": "ara-studio",
+  "version": 3,
+  "title": "Légendes Roblox — Ils me prenaient pour un faible… jusqu’à ma transformation",
+  "aspect": "landscape",
+  "caption": true,
+  "scenes": [
+    {
+      "sceneName": "01 — Le garçon invisible",
+      "template": "classroom",
+      "actors": [
+        {
+          "id": "nox",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": -1.6,
+          "y": 0,
+          "z": 0.8,
+          "yaw": 15,
+          "params": {
+            "name": "Nox",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#171923",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#26354b",
+                "color2": "#26354b"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#1b2230",
+                "color2": "#1b2230"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "sad"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "sad"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "sad"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "id": "kairo",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": 1.6,
+          "y": 0,
+          "z": 0.6,
+          "yaw": 190,
+          "params": {
+            "name": "Kaïro",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#101014",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#6b1f2c",
+                "color2": "#6b1f2c"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#17181d",
+                "color2": "#17181d"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "angry"
+            },
+            {
+              "clip": "laugh",
+              "duration": 12,
+              "move": false,
+              "expression": "laughing"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "point",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "id": "maya",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": -2.3,
+          "y": 0,
+          "z": 1.2,
+          "yaw": 20,
+          "params": {
+            "name": "Maya",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#57321f",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#e5e9ef",
+                "color2": "#e5e9ef"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#283a58",
+                "color2": "#283a58"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "determined"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "point",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "dolly",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "kairo",
+          "camera": "locked",
+          "view": {
+            "azimuth": 18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "nox",
+          "camera": "locked",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1.2
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "maya",
+          "camera": "locked",
+          "view": {
+            "azimuth": -18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "orbit",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        }
+      ],
+      "camera": "dolly",
+      "view": {
+        "azimuth": -12,
+        "elevation": 6,
+        "zoom": 1.05
+      },
+      "texts": [],
+      "audio": {
+        "speech": [
+          {
+            "source": "tts",
+            "id": "s1-kairo-1",
+            "name": "s1-kairo-1",
+            "actor": "kairo",
+            "text": "Tiens, voilà le fantôme de la classe.",
+            "voice": "M2",
+            "start": 2,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s1-nox-1",
+            "name": "s1-nox-1",
+            "actor": "nox",
+            "text": "Laisse-moi tranquille, Kaïro.",
+            "voice": "M1",
+            "start": 10,
+            "duration": 3,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s1-kairo-2",
+            "name": "s1-kairo-2",
+            "actor": "kairo",
+            "text": "Tu crois vraiment pouvoir me tenir tête ?",
+            "voice": "M2",
+            "start": 19,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s1-maya-1",
+            "name": "s1-maya-1",
+            "actor": "maya",
+            "text": "Ça suffit, Kaïro. Laisse-le.",
+            "voice": "F1",
+            "start": 31,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s1-nox-2",
+            "name": "s1-nox-2",
+            "actor": "nox",
+            "text": "Un jour, tu regretteras de m'avoir sous-estimé.",
+            "voice": "M1",
+            "start": 46,
+            "duration": 5,
+            "effect": "natural"
+          }
+        ],
+        "effects": [],
+        "music": {
+          "track": "none",
+          "volume": 0,
+          "ducking": true,
+          "fadeIn": 0.8,
+          "fadeOut": 1.5
+        },
+        "muted": false
+      },
+      "language": "fr",
+      "time": "day",
+      "transition": "cut"
+    },
+    {
+      "sceneName": "02 — Le défi",
+      "template": "sports-court",
+      "actors": [
+        {
+          "id": "nox",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": -1.6,
+          "y": 0,
+          "z": 0.8,
+          "yaw": 15,
+          "params": {
+            "name": "Nox",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#171923",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#26354b",
+                "color2": "#26354b"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#1b2230",
+                "color2": "#1b2230"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "determined"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "sad"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "run",
+              "duration": 12,
+              "move": true,
+              "expression": "determined"
+            }
+          ]
+        },
+        {
+          "id": "kairo",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": 1.6,
+          "y": 0,
+          "z": 0.6,
+          "yaw": 190,
+          "params": {
+            "name": "Kaïro",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#101014",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#6b1f2c",
+                "color2": "#6b1f2c"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#17181d",
+                "color2": "#17181d"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "angry"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "laugh",
+              "duration": 12,
+              "move": false,
+              "expression": "laughing"
+            },
+            {
+              "clip": "point",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "fight_idle",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            }
+          ]
+        },
+        {
+          "id": "maya",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": -2.3,
+          "y": 0,
+          "z": 1.2,
+          "yaw": 20,
+          "params": {
+            "name": "Maya",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#57321f",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#e5e9ef",
+                "color2": "#e5e9ef"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#283a58",
+                "color2": "#283a58"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "determined"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "dolly",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "kairo",
+          "camera": "locked",
+          "view": {
+            "azimuth": 18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "maya",
+          "camera": "locked",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1.2
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "nox",
+          "camera": "locked",
+          "view": {
+            "azimuth": -18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "orbit",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        }
+      ],
+      "camera": "dolly",
+      "view": {
+        "azimuth": -12,
+        "elevation": 6,
+        "zoom": 1.05
+      },
+      "texts": [],
+      "audio": {
+        "speech": [
+          {
+            "source": "tts",
+            "id": "s2-kairo-1",
+            "name": "s2-kairo-1",
+            "actor": "kairo",
+            "text": "Je te défie. Demain, sur le terrain.",
+            "voice": "M2",
+            "start": 4,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s2-nox-1",
+            "name": "s2-nox-1",
+            "actor": "nox",
+            "text": "Je n'ai rien à te prouver.",
+            "voice": "M1",
+            "start": 15,
+            "duration": 3,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s2-maya-1",
+            "name": "s2-maya-1",
+            "actor": "maya",
+            "text": "Tu n'es pas obligé d'accepter.",
+            "voice": "F1",
+            "start": 25,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s2-nox-2",
+            "name": "s2-nox-2",
+            "actor": "nox",
+            "text": "Cette fois, je ne fuirai pas.",
+            "voice": "M1",
+            "start": 38,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s2-kairo-2",
+            "name": "s2-kairo-2",
+            "actor": "kairo",
+            "text": "Prépare-toi à perdre.",
+            "voice": "M2",
+            "start": 51,
+            "duration": 3,
+            "effect": "natural"
+          }
+        ],
+        "effects": [],
+        "music": {
+          "track": "hip-hop-story",
+          "volume": 0.16,
+          "ducking": true,
+          "fadeIn": 0.8,
+          "fadeOut": 1.5
+        },
+        "muted": false
+      },
+      "language": "fr",
+      "time": "day",
+      "transition": "cut"
+    },
+    {
+      "sceneName": "03 — Le tournoi",
+      "template": "sports-court",
+      "actors": [
+        {
+          "id": "nox",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": -1.6,
+          "y": 0,
+          "z": 0.8,
+          "yaw": 15,
+          "params": {
+            "name": "Nox",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#171923",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#26354b",
+                "color2": "#26354b"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#1b2230",
+                "color2": "#1b2230"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "fight_idle",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "hit_front",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "knockdown",
+              "duration": 12,
+              "move": false,
+              "expression": "sad"
+            },
+            {
+              "clip": "get_up_face_up",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            }
+          ]
+        },
+        {
+          "id": "kairo",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": 1.6,
+          "y": 0,
+          "z": 0.6,
+          "yaw": 190,
+          "params": {
+            "name": "Kaïro",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#101014",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#6b1f2c",
+                "color2": "#6b1f2c"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#17181d",
+                "color2": "#17181d"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "fight_idle",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "punch_combo",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "hit_front",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "knockdown",
+              "duration": 12,
+              "move": false,
+              "expression": "angry"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            }
+          ]
+        },
+        {
+          "id": "maya",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": -2.3,
+          "y": 0,
+          "z": 1.2,
+          "yaw": 20,
+          "params": {
+            "name": "Maya",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#57321f",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#e5e9ef",
+                "color2": "#e5e9ef"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#283a58",
+                "color2": "#283a58"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "clap",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "dolly",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "kairo",
+          "camera": "locked",
+          "view": {
+            "azimuth": 18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "nox",
+          "camera": "locked",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1.2
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "maya",
+          "camera": "locked",
+          "view": {
+            "azimuth": -18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "orbit",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        }
+      ],
+      "camera": "dolly",
+      "view": {
+        "azimuth": -12,
+        "elevation": 6,
+        "zoom": 1.05
+      },
+      "texts": [],
+      "audio": {
+        "speech": [
+          {
+            "source": "tts",
+            "id": "s3-kairo-1",
+            "name": "s3-kairo-1",
+            "actor": "kairo",
+            "text": "Tu ne tiendras pas dix secondes.",
+            "voice": "M2",
+            "start": 2,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s3-nox-1",
+            "name": "s3-nox-1",
+            "actor": "nox",
+            "text": "Tu ne sais pas de quoi je suis capable.",
+            "voice": "M1",
+            "start": 13,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s3-maya-1",
+            "name": "s3-maya-1",
+            "actor": "maya",
+            "text": "Nox, attention !",
+            "voice": "F1",
+            "start": 25,
+            "duration": 2,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s3-nox-2",
+            "name": "s3-nox-2",
+            "actor": "nox",
+            "text": "Assez !",
+            "voice": "M1",
+            "start": 39,
+            "duration": 2,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s3-kairo-2",
+            "name": "s3-kairo-2",
+            "actor": "kairo",
+            "text": "Mais... qu'est-ce que c'est ?",
+            "voice": "M2",
+            "start": 51,
+            "duration": 3,
+            "effect": "natural"
+          }
+        ],
+        "effects": [],
+        "music": {
+          "track": "adventure-trailer",
+          "volume": 0.16,
+          "ducking": true,
+          "fadeIn": 0.8,
+          "fadeOut": 1.5
+        },
+        "muted": false
+      },
+      "language": "fr",
+      "time": "day",
+      "transition": "cut"
+    },
+    {
+      "sceneName": "04 — L'éveil",
+      "template": "city-rooftop",
+      "actors": [
+        {
+          "id": "nox",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": -1.6,
+          "y": 0,
+          "z": 0.8,
+          "yaw": 15,
+          "params": {
+            "name": "Nox",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#171923",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#26354b",
+                "color2": "#26354b"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#1b2230",
+                "color2": "#1b2230"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "sad"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "run",
+              "duration": 12,
+              "move": true,
+              "expression": "determined"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            }
+          ]
+        },
+        {
+          "id": "kairo",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": 1.6,
+          "y": 0,
+          "z": 0.6,
+          "yaw": 190,
+          "params": {
+            "name": "Kaïro",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#101014",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#6b1f2c",
+                "color2": "#6b1f2c"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#17181d",
+                "color2": "#17181d"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "afraid"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "hit_front",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            }
+          ]
+        },
+        {
+          "id": "maya",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": -2.3,
+          "y": 0,
+          "z": 1.2,
+          "yaw": 20,
+          "params": {
+            "name": "Maya",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#57321f",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#e5e9ef",
+                "color2": "#e5e9ef"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#283a58",
+                "color2": "#283a58"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "afraid"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "dolly",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "nox",
+          "camera": "locked",
+          "view": {
+            "azimuth": 18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "kairo",
+          "camera": "locked",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1.2
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "maya",
+          "camera": "locked",
+          "view": {
+            "azimuth": -18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "orbit",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        }
+      ],
+      "camera": "dolly",
+      "view": {
+        "azimuth": -12,
+        "elevation": 6,
+        "zoom": 1.05
+      },
+      "texts": [],
+      "audio": {
+        "speech": [
+          {
+            "source": "tts",
+            "id": "s4-kairo-1",
+            "name": "s4-kairo-1",
+            "actor": "kairo",
+            "text": "Qu'est-ce que tu es devenu ?",
+            "voice": "M2",
+            "start": 5,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s4-nox-1",
+            "name": "s4-nox-1",
+            "actor": "nox",
+            "text": "Je t'avais prévenu.",
+            "voice": "M1",
+            "start": 17,
+            "duration": 3,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s4-maya-1",
+            "name": "s4-maya-1",
+            "actor": "maya",
+            "text": "Cette énergie... elle vient d'où ?",
+            "voice": "F1",
+            "start": 29,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s4-nox-2",
+            "name": "s4-nox-2",
+            "actor": "nox",
+            "text": "Je ne le contrôle pas encore.",
+            "voice": "M1",
+            "start": 45,
+            "duration": 4,
+            "effect": "natural"
+          }
+        ],
+        "effects": [],
+        "music": {
+          "track": "adventure-trailer",
+          "volume": 0.16,
+          "ducking": true,
+          "fadeIn": 0.8,
+          "fadeOut": 1.5
+        },
+        "muted": false
+      },
+      "language": "fr",
+      "time": "night",
+      "transition": "cut"
+    },
+    {
+      "sceneName": "05 — Le secret",
+      "template": "office",
+      "actors": [
+        {
+          "id": "nox",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": -1.6,
+          "y": 0,
+          "z": 0.8,
+          "yaw": 15,
+          "params": {
+            "name": "Nox",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "spikes",
+            "hairColor": "#171923",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#26354b",
+                "color2": "#26354b"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#1b2230",
+                "color2": "#1b2230"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "walk",
+              "duration": 12,
+              "move": true,
+              "expression": "determined"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            }
+          ]
+        },
+        {
+          "id": "director",
+          "preset": "Businesswoman",
+          "detail": "high",
+          "x": 2,
+          "y": 0,
+          "z": -1.5,
+          "yaw": 180,
+          "params": {
+            "name": "La Directrice",
+            "ageYears": 48,
+            "gender": 0,
+            "hair": "bob02",
+            "hairColor": "#30231e"
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "determined"
+            },
+            {
+              "clip": "talk",
+              "duration": 12,
+              "move": false,
+              "expression": "afraid"
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "dolly",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "director",
+          "camera": "locked",
+          "view": {
+            "azimuth": 18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "nox",
+          "camera": "locked",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1.2
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "medium",
+          "target": "director",
+          "camera": "locked",
+          "view": {
+            "azimuth": -18,
+            "elevation": 5,
+            "zoom": 1
+          }
+        },
+        {
+          "duration": 12,
+          "shot": "wide",
+          "target": "all",
+          "camera": "orbit",
+          "view": {
+            "azimuth": 0,
+            "elevation": 5,
+            "zoom": 1
+          }
+        }
+      ],
+      "camera": "dolly",
+      "view": {
+        "azimuth": -12,
+        "elevation": 6,
+        "zoom": 1.05
+      },
+      "texts": [],
+      "audio": {
+        "speech": [
+          {
+            "source": "tts",
+            "id": "s5-director-1",
+            "name": "s5-director-1",
+            "actor": "director",
+            "text": "Ce pouvoir ne devrait plus exister.",
+            "voice": "F2",
+            "start": 3,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s5-nox-1",
+            "name": "s5-nox-1",
+            "actor": "nox",
+            "text": "Vous savez ce que je suis ?",
+            "voice": "M1",
+            "start": 15,
+            "duration": 3,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s5-director-2",
+            "name": "s5-director-2",
+            "actor": "director",
+            "text": "Je sais surtout ce qu'ils t'ont caché.",
+            "voice": "F2",
+            "start": 27,
+            "duration": 4,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s5-nox-2",
+            "name": "s5-nox-2",
+            "actor": "nox",
+            "text": "Qui sont-ils ?",
+            "voice": "M1",
+            "start": 40,
+            "duration": 2,
+            "effect": "natural"
+          },
+          {
+            "source": "tts",
+            "id": "s5-director-3",
+            "name": "s5-director-3",
+            "actor": "director",
+            "text": "Ils t'ont menti depuis le début.",
+            "voice": "F2",
+            "start": 51,
+            "duration": 4,
+            "effect": "natural"
+          }
+        ],
+        "effects": [],
+        "music": {
+          "track": "spy-mission",
+          "volume": 0.16,
+          "ducking": true,
+          "fadeIn": 0.8,
+          "fadeOut": 1.5
+        },
+        "muted": false
+      },
+      "language": "fr",
+      "time": "night",
+      "transition": "cut"
+    }
+  ]
+}
