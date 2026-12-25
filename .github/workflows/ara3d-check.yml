@@ -74,6 +74,7 @@ jobs:
       - name: Préparer le projet Ara Studio et ses schémas
         run: |
           set -euxo pipefail
+          cp production/films/episode-pilote-5-scenes.ara-studio.json dist/film/
           cp production/films/pilot-sequence-01.ara-studio.json dist/film/
           npx --yes "ara3d@${ARA3D_VERSION}" schema character > dist/film/character.schema.json
           npx --yes "ara3d@${ARA3D_VERSION}" schema film > dist/film/film.schema.json
@@ -86,6 +87,7 @@ jobs:
           count="$(find dist/characters -type f -name '*.glb' | wc -l)"
           echo "Personnages GLB générés : $count"
           test "$count" -ge 4
+          test -s dist/film/episode-pilote-5-scenes.ara-studio.json
           test -s dist/film/pilot-sequence-01.ara-studio.json
           test -s dist/film/film.schema.json
 
@@ -113,8 +115,10 @@ jobs:
 
       - name: Installer Playwright
         run: |
-          npm install --prefix production --no-package-lock --no-audit --no-fund
-          npx --yes --prefix production playwright install --with-deps chrome
+          cd production
+          npm install --no-package-lock --no-audit --no-fund
+          npx playwright install --with-deps chrome
+          cd ..
 
       - name: Rendre le film et exporter le MP4
         env:
