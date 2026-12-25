@@ -1,26 +1,29 @@
-name: Ara 3D - génération de personnage
+name: Production Légendes Roblox — personnages et séquence
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'production/characters/**'
+      - 'production/films/**'
+      - '.github/workflows/ara3d-check.yml'
   workflow_dispatch:
     inputs:
       detail:
-        description: Niveau de détail du personnage de test
+        description: Niveau de détail des personnages
         required: true
         type: choice
         options:
-          - low
           - medium
           - high
-        default: medium
+        default: high
 
 permissions:
   contents: read
 
 concurrency:
-  group: ara3d-generation-${{ github.ref }}
+  group: legendes-roblox-production-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -29,9 +32,10 @@ env:
   ARA3D_TELEMETRY: "0"
 
 jobs:
-  generate-character:
+  build-cast:
+    name: Générer le casting et préparer le film
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -47,34 +51,48 @@ jobs:
           path: .ara3d-cache
           key: ara3d-data-${{ env.ARA3D_VERSION }}-${{ runner.os }}
 
-      - name: Vérifier l'environnement
+      - name: Vérifier Ara 3D
         run: |
           set -euxo pipefail
           node --version
-          npm --version
           npx --yes "ara3d@${ARA3D_VERSION}" --version
 
-      - name: Générer le personnage 3D de référence
+      - name: Générer les quatre personnages personnalisés
         run: |
           set -euxo pipefail
-          mkdir -p dist/characters
+          mkdir -p dist/characters dist/film
           npx --yes "ara3d@${ARA3D_VERSION}" export \
-            --preset "The Soldier" \
+            --params production/characters/nox.json \
+            --params production/characters/kairo.json \
+            --params production/characters/maya.json \
+            --params production/characters/director.json \
             --animations idle,walk,run \
             --formats glb \
-            --detail "${{ inputs.detail || 'medium' }}" \
+            --detail "${{ inputs.detail || 'high' }}" \
             --out dist/characters
+
+      - name: Préparer le projet Ara Studio et ses schémas
+        run: |
+          set -euxo pipefail
+          cp production/films/pilot-sequence-01.ara-studio.json dist/film/
+          npx --yes "ara3d@${ARA3D_VERSION}" schema character > dist/film/character.schema.json
+          npx --yes "ara3d@${ARA3D_VERSION}" schema film > dist/film/film.schema.json
+          cp production/characters/*.json dist/film/
 
       - name: Vérifier les fichiers générés
         run: |
           set -euxo pipefail
-          find dist/characters -maxdepth 3 -type f -print
-          test -n "$(find dist/characters -type f -name '*.glb' -print -quit)"
+          find dist -maxdepth 4 -type f -print
+          count="$(find dist/characters -type f -name '*.glb' | wc -l)"
+          echo "Personnages GLB générés : $count"
+          test "$count" -ge 4
+          test -s dist/film/pilot-sequence-01.ara-studio.json
+          test -s dist/film/film.schema.json
 
-      - name: Publier le modèle comme artefact de test
+      - name: Publier les modèles 3D et le projet film
         uses: actions/upload-artifact@v4
         with:
-          name: legendes-roblox-personnage-3d
-          path: dist/characters/
+          name: legendes-roblox-casting-et-film
+          path: dist/
           if-no-files-found: error
           retention-days: 7
