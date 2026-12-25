@@ -33,19 +33,32 @@ try {
     return !!button && !button.disabled && (!tour || !tour.open);
   }, { timeout: 30000 });
 
-  console.log("Importing project through Ara Studio's actual #project-file input.");
+  console.log("Importing pilot through Ara Studio #project-file and observing its real import result.");
   const projectInput = page.locator("#project-file");
+  await projectInput.evaluate(el => {
+    el.dataset.automationChangeSeen = "no";
+    el.addEventListener("change", () => { el.dataset.automationChangeSeen = "yes"; }, { once: true });
+  });
   await projectInput.setInputFiles({
     name: "episode-pilote-5-scenes.ara-studio.json",
     mimeType: "application/json",
     buffer: Buffer.from(projectText, "utf8")
   });
-  await page.waitForFunction(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("ara.studio.project.v2") || "null");
-      return Array.isArray(saved?.scenes) && saved.scenes.length === 5;
-    } catch { return false; }
-  }, { timeout: 300000 });
+  await page.waitForFunction(() => document.querySelector("#project-file")?.dataset.automationChangeSeen === "yes", null, { timeout: 30000 });
+  await page.waitForFunction(() => document.querySelector("#project-file")?.getAttribute("aria-busy") !== "true", null, { timeout: 300000 });
+  const importState = await page.evaluate(() => {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem("ara.studio.project.v2") || "null"); } catch {}
+    return {
+      savedSceneCount: Array.isArray(saved?.scenes) ? saved.scenes.length : null,
+      notice: document.querySelector("#notice")?.textContent?.trim() || "",
+      sceneLabels: [...document.querySelectorAll("[data-scene], .scene-card, .scene-tab")].map(el => el.textContent?.trim()).filter(Boolean).slice(0, 8)
+    };
+  });
+  console.log("Ara Studio import diagnostic:", JSON.stringify(importState));
+  if (importState.savedSceneCount !== 5) {
+    throw new Error("Ara Studio rejected or did not save the pilot import. Notice: " + (importState.notice || "no visible notice") + "; saved scenes: " + importState.savedSceneCount);
+  }
   console.log("Ara Studio imported all five scenes.");
 
   console.log("Generating French dialogue with Ara's free on-device voices.");
