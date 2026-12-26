@@ -29,7 +29,11 @@ Après le tournoi, le directeur observe Nox et murmure : « Ce pouvoir ne devrai
 Dernier plan : il révèle à Nox « Ils t'ont menti depuis le début. » Coupure sur le regard de Nox.
 
 ## Direction artistique
-- Personnages humanoïdes articulés, proportions cohérentes et silhouettes lisibles.
-- Animation corporelle continue ; éviter les poses figées et les mouvements saccadés.
-- Expressions faciales lisibles, éclairage cinématographique et caméra dynamique.
-- Conserver les couleurs-signatures : bleu pour Nox, rouge pour Kaïro.
+- Direction artistique obligatoire : univers Roblox immédiatement reconnaissable, avatars cubiques / blocky (tête carrée légèrement surdimensionnée, torse et membres géométriques, articulations simples), jamais des humains réalistes ou des personnages de film 3D générique.
+- Matières plastique propres, couleurs franches et lumineuses, vêtements lisibles, visages simples façon avatar Roblox ; éviter peau photoréaliste, anatomie réaliste, textures de pores et éclairage sombre.
+- Chaque personnage qui parle, réagit ou est mentionné doit être visible dans le plan correspondant. Ne jamais laisser un dialogue se dérouler avec un personnage hors champ alors qu'il est censé être juste à côté.
+- Les scènes de lycée et de tournoi doivent conserver des camarades visibles en arrière-plan : petits groupes qui discutent, regardent, rient ou encouragent ; les gradins ne doivent jamais être vides.
+- Garder une continuité spatiale : les personnages restent dans le même décor et à proximité logique d'un plan à l'autre. Pas de disparition inexpliquée entre deux répliques.
+- Animation corporelle continue ; gestes lisibles et synchronisés avec les dialogues, réactions des personnages secondaires.
+- Cadrages larges de situation avant les gros plans, puis plans de réaction qui montrent clairement qui parle et qui écoute.
+- Conserver les couleurs-signatures : bleu électrique pour Nox, rouge vif pour Kaïro ; éclairage clair, contrasté et saturé, sans sous-exposition.
