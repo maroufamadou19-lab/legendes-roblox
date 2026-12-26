@@ -128,7 +128,7 @@ try {
   // Prefer 720p: the previous run accidentally selected 1080p because
   // its numeric-label parser was over-escaped and never recognized resolutions.
   const chosenResolution = usable.find(option => option.value === "720")
-    || usable.find(option => /720\\s*p/i.test(option.label))
+    || usable.find(option => /720p/i.test(option.label))
     || usable[0];
   await resolutionSelect.selectOption(chosenResolution.value);
   console.log("Selected export resolution (720p preferred):", chosenResolution.label, "(value=" + chosenResolution.value + ")");
