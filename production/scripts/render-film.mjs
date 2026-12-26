@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 const filmPath = "production/films/episode-pilote-5-scenes.ara-studio.json";
 const root = process.env.GITHUB_WORKSPACE || process.cwd();
 const outputDir = resolve(root, "dist/video");
-const output = resolve(outputDir, "legendes-roblox-pilote-480p.mp4");
+const output = resolve(outputDir, "legendes-roblox-pilote.mp4");
 const checkpointPath = resolve(outputDir, "ara-studio-project-checkpoint.json");
 const projectFile = resolve(root, filmPath);
 
@@ -106,15 +106,33 @@ try {
   await writeFile(checkpointPath, checkpoint, "utf8");
   console.log("VOICE_CHECKPOINT_READY scenes=5 missingVoices=0");
 
-  console.log("Preparing lighter 480p MP4 export to reduce software-rendering load.");
+  console.log("Preparing MP4 export using a resolution actually offered by Ara Studio.");
   await page.getByRole("button", { name: /Export film/i }).click();
-  await page.locator("#resolution").waitFor({ state: "visible", timeout: 30000 });
-  await page.locator("#resolution").selectOption("480");
+  const resolutionSelect = page.locator("#resolution");
+  await resolutionSelect.waitFor({ state: "visible", timeout: 30000 });
+  const availableResolutions = await resolutionSelect.locator("option").evaluateAll(options =>
+    options.map(option => ({ value: option.value, label: option.label || option.textContent.trim(), disabled: option.disabled }))
+  );
+  console.log("Ara Studio resolution options:", JSON.stringify(availableResolutions));
+  const usable = availableResolutions.filter(option => !option.disabled && option.value);
+  if (!usable.length) throw new Error("Ara Studio exposes no selectable export resolution: " + JSON.stringify(availableResolutions));
+  const ranked = usable.map(option => {
+    const match = (option.label + " " + option.value).match(/(\\d{3,4})\\s*p?/i);
+    return { ...option, pixels: match ? Number(match[1]) : null };
+  }).sort((a, b) => {
+    if (a.pixels !== null && b.pixels !== null) return a.pixels - b.pixels;
+    if (a.pixels !== null) return -1;
+    if (b.pixels !== null) return 1;
+    return 0;
+  });
+  const chosenResolution = ranked[0];
+  await resolutionSelect.selectOption(chosenResolution.value);
+  console.log("Selected available export resolution:", chosenResolution.label, "(value=" + chosenResolution.value + ")");
   await page.waitForFunction(() => {
     const button = document.querySelector("#start-export");
     return button && !button.disabled;
   }, null, { timeout: 60000 });
-  console.log("Starting five-scene MP4 render at 480p.");
+  console.log("Starting five-scene MP4 render at " + chosenResolution.label + ".");
   await page.locator("#start-export").click();
   await page.waitForFunction(() => {
     const link = document.querySelector("#download-film");
@@ -126,7 +144,7 @@ try {
   await download.saveAs(output);
   const info = await stat(output);
   if (info.size < 500000) throw new Error(`The MP4 is unexpectedly small (${info.size} bytes).`);
-  console.log(`MP4_READY path=${output} bytes=${info.size}`);
+  console.log(`MP4_READY resolution=${chosenResolution.label} path=${output} bytes=${info.size}`);
 } catch (error) {
   await page.screenshot({ path: resolve(outputDir, "render-failure.png"), fullPage: true }).catch(() => {});
   throw error;
