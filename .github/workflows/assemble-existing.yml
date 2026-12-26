@@ -1,0 +1,55 @@
+name: Assembler les scènes Roblox déjà exportées
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/assemble-existing.yml'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  assemble:
+    name: Assembler les cinq scènes déjà rendues
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Installer FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
+
+      - name: Télécharger les cinq scènes du rendu réussi
+        uses: actions/download-artifact@v4
+        with:
+          pattern: legendes-roblox-scene-[1-5]
+          path: dist/scenes
+          merge-multiple: true
+          repository: maroufamadou19-lab/legendes-roblox
+          run-id: 51970478143
+          github-token: ${{ github.token }}
+
+      - name: Assembler et vérifier le film final
+        run: |
+          set -euxo pipefail
+          mkdir -p dist/video
+          for n in 01 02 03 04 05; do
+            test -s "dist/scenes/legendes-roblox-scene-${n}.mp4"
+          done
+          for n in 01 02 03 04 05; do
+            printf "file '%s'\n" "$PWD/dist/scenes/legendes-roblox-scene-${n}.mp4"
+          done > dist/scenes/concat.txt
+          ffmpeg -hide_banner -y -f concat -safe 0 -i dist/scenes/concat.txt -c:v libx264 -preset veryfast -crf 22 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart dist/video/legendes-roblox-pilote.mp4
+          test "$(stat -c%s dist/video/legendes-roblox-pilote.mp4)" -gt 500000
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 dist/video/legendes-roblox-pilote.mp4
+
+      - name: Publier le MP4 final
+        uses: actions/upload-artifact@v4
+        with:
+          name: legendes-roblox-episode-pilote-mp4
+          path: dist/video/legendes-roblox-pilote.mp4
+          if-no-files-found: error
+          retention-days: 7
