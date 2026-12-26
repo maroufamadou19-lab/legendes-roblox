@@ -129,10 +129,12 @@ jobs:
       - name: Restaurer le dernier checkpoint des voix françaises
         uses: actions/cache/restore@v4
         with:
-          path: dist/video/ara-studio-project-checkpoint.json
-          key: ara3d-voice-checkpoint-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
+          path: |
+            dist/video/ara-studio-project-checkpoint.json
+            dist/video/ara-studio-audio-project.ara-studio.zip
+          key: ara3d-voice-bundle-v2-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
           restore-keys: |
-            ara3d-voice-checkpoint-${{ runner.os }}-
+            ara3d-voice-bundle-v2-${{ runner.os }}-
 
       - name: Installer Playwright
         run: |
@@ -152,8 +154,10 @@ jobs:
         if: success()
         uses: actions/cache/save@v4
         with:
-          path: dist/video/ara-studio-project-checkpoint.json
-          key: ara3d-voice-checkpoint-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
+          path: |
+            dist/video/ara-studio-project-checkpoint.json
+            dist/video/ara-studio-audio-project.ara-studio.zip
+          key: ara3d-voice-bundle-v2-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
 
       - name: Transmettre le checkpoint vocal au job de rendu
         uses: actions/upload-artifact@v4
