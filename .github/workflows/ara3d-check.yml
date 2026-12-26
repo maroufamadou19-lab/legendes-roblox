@@ -34,7 +34,7 @@ env:
 
 jobs:
   build-cast:
-    name: Générer le casting et préparer le film
+    name: Générer ou réutiliser le casting 3D
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -52,25 +52,37 @@ jobs:
           path: .ara3d-cache
           key: ara3d-data-${{ env.ARA3D_VERSION }}-${{ runner.os }}
 
+      - name: Restaurer le casting 3D déjà généré
+        uses: actions/cache@v4
+        with:
+          path: dist/characters
+          key: ara3d-cast-${{ env.ARA3D_VERSION }}-${{ runner.os }}-${{ inputs.detail || 'high' }}-${{ hashFiles('production/characters/*.json') }}
+
       - name: Vérifier Ara 3D
         run: |
           set -euxo pipefail
           node --version
           npx --yes "ara3d@${ARA3D_VERSION}" --version
 
-      - name: Générer les quatre personnages personnalisés
+      - name: Générer uniquement les personnages manquants
         run: |
           set -euxo pipefail
           mkdir -p dist/characters dist/film
-          npx --yes "ara3d@${ARA3D_VERSION}" export \
-            --params production/characters/nox.json \
-            --params production/characters/kairo.json \
-            --params production/characters/maya.json \
-            --params production/characters/director.json \
-            --animations idle,walk,run \
-            --formats glb \
-            --detail "${{ inputs.detail || 'high' }}" \
-            --out dist/characters
+          count="$(find dist/characters -type f -name '*.glb' | wc -l)"
+          if [ "$count" -lt 4 ]; then
+            echo "Cache incomplet : génération du casting."
+            npx --yes "ara3d@${ARA3D_VERSION}" export \
+              --params production/characters/nox.json \
+              --params production/characters/kairo.json \
+              --params production/characters/maya.json \
+              --params production/characters/director.json \
+              --animations idle,walk,run \
+              --formats glb \
+              --detail "${{ inputs.detail || 'high' }}" \
+              --out dist/characters
+          else
+            echo "Casting 3D restauré depuis le cache : génération ignorée."
+          fi
 
       - name: Préparer le projet Ara Studio et ses schémas
         run: |
@@ -86,7 +98,7 @@ jobs:
           set -euxo pipefail
           find dist -maxdepth 4 -type f -print
           count="$(find dist/characters -type f -name '*.glb' | wc -l)"
-          echo "Personnages GLB générés : $count"
+          echo "Personnages GLB disponibles : $count"
           test "$count" -ge 4
           test -s dist/film/episode-pilote-5-scenes.ara-studio.json
           test -s dist/film/pilot-sequence-01.ara-studio.json
@@ -101,7 +113,7 @@ jobs:
           retention-days: 7
 
   render-mp4:
-    name: Exporter le pilote en MP4 avec Ara Studio
+    name: Reprendre les voix et exporter le MP4
     needs: build-cast
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -114,6 +126,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: Restaurer le dernier checkpoint des voix françaises
+        uses: actions/cache/restore@v4
+        with:
+          path: dist/video/ara-studio-project-checkpoint.json
+          key: ara3d-voice-checkpoint-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
+          restore-keys: |
+            ara3d-voice-checkpoint-${{ runner.os }}-
+
       - name: Installer Playwright
         run: |
           cd production
@@ -121,11 +141,18 @@ jobs:
           google-chrome --version
           cd ..
 
-      - name: Rendre le film et exporter le MP4
+      - name: Générer les voix manquantes puis exporter en 480p
         env:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_WORKSPACE: ${{ github.workspace }}
         run: node production/scripts/render-film.mjs
+
+      - name: Sauvegarder le checkpoint vocal même si le rendu échoue
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: dist/video/ara-studio-project-checkpoint.json
+          key: ara3d-voice-checkpoint-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
 
       - name: Publier les diagnostics du navigateur
         if: always()
@@ -136,10 +163,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Publier le MP4 final
+      - name: Publier le MP4 final vérifié
         uses: actions/upload-artifact@v4
         with:
           name: legendes-roblox-episode-pilote-mp4
-          path: dist/video/
+          path: dist/video/legendes-roblox-pilote-480p.mp4
           if-no-files-found: error
           retention-days: 7
