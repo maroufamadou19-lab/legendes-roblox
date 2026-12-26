@@ -116,18 +116,13 @@ try {
   console.log("Ara Studio resolution options:", JSON.stringify(availableResolutions));
   const usable = availableResolutions.filter(option => !option.disabled && option.value);
   if (!usable.length) throw new Error("Ara Studio exposes no selectable export resolution: " + JSON.stringify(availableResolutions));
-  const ranked = usable.map(option => {
-    const match = (option.label + " " + option.value).match(/(\\d{3,4})\\s*p?/i);
-    return { ...option, pixels: match ? Number(match[1]) : null };
-  }).sort((a, b) => {
-    if (a.pixels !== null && b.pixels !== null) return a.pixels - b.pixels;
-    if (a.pixels !== null) return -1;
-    if (b.pixels !== null) return 1;
-    return 0;
-  });
-  const chosenResolution = ranked[0];
+  // Prefer 720p: the previous run accidentally selected 1080p because
+  // its numeric-label parser was over-escaped and never recognized resolutions.
+  const chosenResolution = usable.find(option => option.value === "720")
+    || usable.find(option => /720\\s*p/i.test(option.label))
+    || usable[0];
   await resolutionSelect.selectOption(chosenResolution.value);
-  console.log("Selected available export resolution:", chosenResolution.label, "(value=" + chosenResolution.value + ")");
+  console.log("Selected export resolution (720p preferred):", chosenResolution.label, "(value=" + chosenResolution.value + ")");
   await page.waitForFunction(() => {
     const button = document.querySelector("#start-export");
     return button && !button.disabled;
@@ -137,7 +132,7 @@ try {
   await page.waitForFunction(() => {
     const link = document.querySelector("#download-film");
     return link && !link.hidden && link.href.startsWith("blob:");
-  }, null, { timeout: 6600000 });
+  }, null, { timeout: 9000000 });
   const downloadPromise = page.waitForEvent("download", { timeout: 120000 });
   await page.locator("#download-film").click();
   const download = await downloadPromise;
