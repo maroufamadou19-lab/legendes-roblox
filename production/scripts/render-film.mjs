@@ -84,19 +84,25 @@ try {
   await page.waitForFunction(() => document.querySelector("#project-file")?.dataset.automationChangeSeen === "yes", null, { timeout: 30000 });
   await page.waitForFunction(() => document.querySelector("#project-file")?.getAttribute("aria-busy") !== "true", null, { timeout: 300000 });
   const importState = await page.evaluate(() => {
+    const scenes = Array.isArray(window.studio?.film) ? window.studio.film : [];
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem("ara.studio.project.v2") || "null"); } catch {}
     return {
+      liveSceneCount: scenes.length,
       savedSceneCount: Array.isArray(saved?.scenes) ? saved.scenes.length : null,
-      voicedLines: Array.isArray(saved?.scenes) ? saved.scenes.reduce((n, scene) => n + (scene.audio?.speech || []).filter(line => !!line.asset).length, 0) : 0,
+      voicedLines: scenes.reduce((n, scene) => n + (scene.audio?.speech || []).filter(line => !!line.asset).length, 0),
+      missingVoices: scenes.reduce((n, scene) => n + (scene.audio?.speech || []).filter(line => !line.asset).length, 0),
       notice: document.querySelector("#notice")?.textContent?.trim() || "",
       sceneLabels: [...document.querySelectorAll("[data-scene], .scene-card, .scene-tab")].map(el => el.textContent?.trim()).filter(Boolean).slice(0, 8)
     };
   });
   console.log("Ara Studio import diagnostic:", JSON.stringify(importState));
   const expectedSceneCount = sceneIndex ? 1 : 5;
-  if (importState.savedSceneCount !== expectedSceneCount) {
-    throw new Error("Ara Studio rejected the project import. Notice: " + (importState.notice || "no visible notice") + "; expected scenes: " + expectedSceneCount + "; saved scenes: " + importState.savedSceneCount);
+  if (importState.liveSceneCount !== expectedSceneCount) {
+    throw new Error("Ara Studio did not load the expected scenes. Notice: " + (importState.notice || "no visible notice") + "; expected scenes: " + expectedSceneCount + "; live scenes: " + importState.liveSceneCount);
+  }
+  if (process.env.SKIP_VOICE_GENERATION === "1" && importState.missingVoices !== 0) {
+    throw new Error("Imported scene is missing " + importState.missingVoices + " French voice assets.");
   }
 
   if (process.env.SKIP_VOICE_GENERATION !== "1") {
@@ -122,16 +128,21 @@ try {
   }
   await page.waitForFunction(() => window.studio.film.every(scene => scene.audio.speech.every(line => !!line.asset)), null, { timeout: 60000 });
 
-  // Save the complete project with generated voice assets before the expensive render.
-  const checkpoint = await page.evaluate(() => localStorage.getItem("ara.studio.project.v2"));
-  if (!checkpoint) throw new Error("Could not save the Ara Studio project checkpoint.");
-  const parsedCheckpoint = JSON.parse(checkpoint);
-  const missingVoices = parsedCheckpoint.scenes?.reduce((n, scene) => n + (scene.audio?.speech || []).filter(line => !line.asset).length, 0);
-  if (!Array.isArray(parsedCheckpoint.scenes) || parsedCheckpoint.scenes.length !== expectedSceneCount || missingVoices !== 0) {
-    throw new Error("Voice checkpoint is incomplete; refusing to start the MP4 render.");
+  // Save the complete project only in the dedicated voice-preparation job.
+  // Scene jobs consume the immutable full checkpoint but import a one-scene render slice.
+  if (!sceneIndex) {
+    const checkpoint = await page.evaluate(() => localStorage.getItem("ara.studio.project.v2"));
+    if (!checkpoint) throw new Error("Could not save the Ara Studio project checkpoint.");
+    const parsedCheckpoint = JSON.parse(checkpoint);
+    const missingVoices = parsedCheckpoint.scenes?.reduce((n, scene) => n + (scene.audio?.speech || []).filter(line => !line.asset).length, 0);
+    if (!Array.isArray(parsedCheckpoint.scenes) || parsedCheckpoint.scenes.length !== expectedSceneCount || missingVoices !== 0) {
+      throw new Error("Voice checkpoint is incomplete; refusing to start the MP4 render.");
+    }
+    await writeFile(checkpointPath, checkpoint, "utf8");
+    console.log("VOICE_CHECKPOINT_READY scenes=" + expectedSceneCount + " missingVoices=0");
+  } else {
+    console.log("SCENE_VOICE_CHECK_OK scene=" + sceneIndex + " missingVoices=0");
   }
-  await writeFile(checkpointPath, checkpoint, "utf8");
-  console.log("VOICE_CHECKPOINT_READY scenes=" + expectedSceneCount + " missingVoices=0");
 
   if (process.env.VOICE_ONLY === "1") {
     console.log("VOICE_STAGE_COMPLETE: checkpoint saved; MP4 export delegated to the next job.");
