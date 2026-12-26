@@ -173,7 +173,7 @@ jobs:
     name: Exporter la scène ${{ matrix.scene }} indépendamment
     needs: prepare-voices
     runs-on: ubuntu-latest
-    timeout-minutes: 190
+    timeout-minutes: 130
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -201,7 +201,7 @@ jobs:
           google-chrome --version
           cd ..
 
-      - name: Exporter uniquement la scène demandée (avec une seconde tentative)
+      - name: Exporter la scène demandée (une tentative complète, sans recommencer à zéro)
         env:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_WORKSPACE: ${{ github.workspace }}
@@ -209,19 +209,9 @@ jobs:
           AUDIO_BUNDLE: "1"
           SCENE_INDEX: ${{ matrix.scene }}
         run: |
-          set -e
-          for attempt in 1 2; do
-            echo "Export scène ${SCENE_INDEX}/5 — tentative ${attempt}/2"
-            if node production/scripts/render-film.mjs; then
-              break
-            fi
-            if [ "$attempt" -eq 2 ]; then
-              echo "Échec définitif de la scène ${SCENE_INDEX} après deux tentatives."
-              exit 1
-            fi
-            rm -f "dist/video/legendes-roblox-scene-$(printf '%02d' "${SCENE_INDEX}").mp4"
-            sleep 15
-          done
+          set -euo pipefail
+          echo "Export scène ${SCENE_INDEX}/5 — délai maximal 120 minutes"
+          node production/scripts/render-film.mjs
           test -s "dist/video/legendes-roblox-scene-$(printf '%02d' "${SCENE_INDEX}").mp4"
 
       - name: Vérifier et publier le MP4 de la scène
