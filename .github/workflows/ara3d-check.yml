@@ -173,10 +173,10 @@ jobs:
     name: Exporter la scène ${{ matrix.scene }} indépendamment
     needs: prepare-voices
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 190
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 5
       matrix:
         scene: [1, 2, 3, 4, 5]
     steps:
