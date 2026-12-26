@@ -25,7 +25,24 @@ if (projectText) {
     usingCheckpoint = false;
   }
 }
-if (!usingCheckpoint) projectText = await readFile(projectFile, "utf8");
+const sourceProjectText = await readFile(projectFile, "utf8");
+if (usingCheckpoint) {
+  try {
+    const saved = JSON.parse(projectText);
+    const source = JSON.parse(sourceProjectText);
+    const signature = value => JSON.stringify(value.scenes.map(scene => ({
+      name: scene.sceneName,
+      actors: (scene.actors || []).map(actor => actor.id).sort()
+    })));
+    if (signature(saved) !== signature(source)) {
+      console.log("Saved voice checkpoint belongs to an older cast/scene layout; discarding it to prevent missing characters.");
+      usingCheckpoint = false;
+    }
+  } catch {
+    usingCheckpoint = false;
+  }
+}
+if (!usingCheckpoint) projectText = sourceProjectText;
 if (sceneIndex) {
   if (!Number.isInteger(sceneIndex) || sceneIndex < 1 || sceneIndex > 5) {
     throw new Error("SCENE_INDEX must be an integer from 1 to 5.");
