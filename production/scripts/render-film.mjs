@@ -217,7 +217,7 @@ try {
   await page.waitForFunction(() => {
     const link = document.querySelector("#download-film");
     return link && !link.hidden && link.href.startsWith("blob:");
-  }, null, { timeout: 900000 });
+  }, null, { timeout: 5400000 });
   const downloadPromise = page.waitForEvent("download", { timeout: 120000 });
   await page.locator("#download-film").click();
   const download = await downloadPromise;
