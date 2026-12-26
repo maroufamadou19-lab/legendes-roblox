@@ -195,6 +195,9 @@ jobs:
           google-chrome --version
           cd ..
 
+      - name: Vérifier la syntaxe du moteur de rendu
+        run: node --check production/scripts/render-film.mjs
+
       - name: Exporter uniquement la scène demandée
         env:
           GITHUB_SHA: ${{ github.sha }}
@@ -207,7 +210,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: legendes-roblox-scene-${{ matrix.scene }}
-          path: dist/video/legendes-roblox-scene-${{ matrix.scene }}.mp4
+          path: dist/video/legendes-roblox-scene-0${{ matrix.scene }}.mp4
           if-no-files-found: error
           retention-days: 7
 
@@ -215,7 +218,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: legendes-roblox-scene-${{ matrix.scene }}-diagnostics
+          name: legendes-roblox-diagnostics-scene-${{ matrix.scene }}
           path: |
             dist/video/render-failure.png
             dist/video/ara-studio-project-checkpoint.json
