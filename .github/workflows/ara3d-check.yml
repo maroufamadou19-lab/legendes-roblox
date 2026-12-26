@@ -133,8 +133,6 @@ jobs:
             dist/video/ara-studio-project-checkpoint.json
             dist/video/ara-studio-audio-project.ara-studio.zip
           key: ara3d-voice-bundle-v2-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
-          restore-keys: |
-            ara3d-voice-bundle-v2-${{ runner.os }}-
 
       - name: Installer Playwright
         run: |
@@ -246,6 +244,12 @@ jobs:
           pattern: legendes-roblox-scene-[1-5]
           path: dist/scenes
           merge-multiple: true
+
+      - name: Installer FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version
 
       - name: Assembler le film final
         run: |
