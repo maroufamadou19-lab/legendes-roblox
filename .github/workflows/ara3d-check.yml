@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: legendes-roblox-production-${{ github.ref }}
+  group: legendes-roblox-production-v2-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -112,11 +112,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  render-mp4:
-    name: Reprendre les voix et exporter le MP4
+  prepare-voices:
+    name: Préparer les voix françaises et sauvegarder le checkpoint
     needs: build-cast
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -141,18 +141,61 @@ jobs:
           google-chrome --version
           cd ..
 
-      - name: Générer les voix manquantes puis exporter le MP4
+      - name: Générer les voix manquantes et sauvegarder le checkpoint
         env:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_WORKSPACE: ${{ github.workspace }}
+          VOICE_ONLY: "1"
         run: node production/scripts/render-film.mjs
 
-      - name: Sauvegarder le checkpoint vocal même si le rendu échoue
-        if: always()
+      - name: Sauvegarder le checkpoint vocal
+        if: success()
         uses: actions/cache/save@v4
         with:
           path: dist/video/ara-studio-project-checkpoint.json
           key: ara3d-voice-checkpoint-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
+
+      - name: Transmettre le checkpoint vocal au job de rendu
+        uses: actions/upload-artifact@v4
+        with:
+          name: legendes-roblox-voice-checkpoint
+          path: dist/video/ara-studio-project-checkpoint.json
+          if-no-files-found: error
+          retention-days: 2
+
+  render-mp4:
+    name: Exporter uniquement le MP4 depuis le checkpoint vocal
+    needs: prepare-voices
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Télécharger le checkpoint vocal
+        uses: actions/download-artifact@v4
+        with:
+          name: legendes-roblox-voice-checkpoint
+          path: dist/video
+
+      - name: Installer Playwright
+        run: |
+          cd production
+          npm install --no-package-lock --no-audit --no-fund
+          google-chrome --version
+          cd ..
+
+      - name: Exporter le MP4 sans recalculer les voix
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_WORKSPACE: ${{ github.workspace }}
+          SKIP_VOICE_GENERATION: "1"
+        run: node production/scripts/render-film.mjs
 
       - name: Publier les diagnostics du navigateur
         if: always()
