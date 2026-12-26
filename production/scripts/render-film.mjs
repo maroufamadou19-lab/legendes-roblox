@@ -77,7 +77,8 @@ try {
     el.dataset.automationChangeSeen = "no";
     el.addEventListener("change", () => { el.dataset.automationChangeSeen = "yes"; }, { once: true });
   });
-  const importAsAudioBundle = process.env.AUDIO_BUNDLE === "1";
+  const cachedAudioBundleExists = await stat(audioBundlePath).then(() => true).catch(() => false);
+  const importAsAudioBundle = process.env.AUDIO_BUNDLE === "1" || (process.env.VOICE_ONLY === "1" && cachedAudioBundleExists);
   const importBuffer = importAsAudioBundle ? await readFile(audioBundlePath) : Buffer.from(projectText, "utf8");
   const importName = importAsAudioBundle ? "ara-studio-audio-project.ara-studio.zip" : (usingCheckpoint ? "ara-studio-project-checkpoint.json" : "episode-pilote-5-scenes.ara-studio.json");
   await projectInput.setInputFiles({
