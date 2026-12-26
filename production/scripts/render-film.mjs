@@ -78,6 +78,7 @@ try {
     throw new Error("Ara Studio rejected the project import. Notice: " + (importState.notice || "no visible notice") + "; saved scenes: " + importState.savedSceneCount);
   }
 
+  if (process.env.SKIP_VOICE_GENERATION !== "1") {
   console.log("Generating only missing French dialogue with Ara's free local voices.");
   for (let index = 0; index < 5; index++) {
     await page.evaluate(async i => { await window.studio.showScene(i); }, index);
@@ -95,6 +96,11 @@ try {
   }
   await page.waitForFunction(() => window.studio.film.every(scene => scene.audio.speech.every(line => !!line.asset)), null, { timeout: 60000 });
 
+  } else {
+    console.log("Voice generation skipped: importing the verified checkpoint only.");
+  }
+  await page.waitForFunction(() => window.studio.film.every(scene => scene.audio.speech.every(line => !!line.asset)), null, { timeout: 60000 });
+
   // Save the complete project with generated voice assets before the expensive render.
   const checkpoint = await page.evaluate(() => localStorage.getItem("ara.studio.project.v2"));
   if (!checkpoint) throw new Error("Could not save the Ara Studio project checkpoint.");
@@ -106,6 +112,9 @@ try {
   await writeFile(checkpointPath, checkpoint, "utf8");
   console.log("VOICE_CHECKPOINT_READY scenes=5 missingVoices=0");
 
+  if (process.env.VOICE_ONLY === "1") {
+    console.log("VOICE_STAGE_COMPLETE: checkpoint saved; MP4 export delegated to the next job.");
+  } else {
   console.log("Preparing MP4 export using a resolution actually offered by Ara Studio.");
   await page.getByRole("button", { name: /Export film/i }).click();
   const resolutionSelect = page.locator("#resolution");
@@ -140,6 +149,7 @@ try {
   const info = await stat(output);
   if (info.size < 500000) throw new Error(`The MP4 is unexpectedly small (${info.size} bytes).`);
   console.log(`MP4_READY resolution=${chosenResolution.label} path=${output} bytes=${info.size}`);
+  }
 } catch (error) {
   await page.screenshot({ path: resolve(outputDir, "render-failure.png"), fullPage: true }).catch(() => {});
   throw error;
