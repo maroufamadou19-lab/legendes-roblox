@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import JSZip from "jszip";
 import { mkdir, stat, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -79,7 +80,27 @@ try {
   });
   const cachedAudioBundleExists = await stat(audioBundlePath).then(() => true).catch(() => false);
   const importAsAudioBundle = process.env.AUDIO_BUNDLE === "1" || (process.env.VOICE_ONLY === "1" && cachedAudioBundleExists);
-  const importBuffer = importAsAudioBundle ? await readFile(audioBundlePath) : Buffer.from(projectText, "utf8");
+  let importBuffer;
+  if (importAsAudioBundle) {
+    const portableBundle = await JSZip.loadAsync(await readFile(audioBundlePath));
+    const projectEntry = portableBundle.file("project.json");
+    if (!projectEntry) throw new Error("Portable Ara Studio bundle does not contain project.json.");
+    const bundledProject = JSON.parse(await projectEntry.async("string"));
+    if (!Array.isArray(bundledProject.scenes) || bundledProject.scenes.length !== 5) {
+      throw new Error("Portable audio bundle must contain exactly five scenes before segmented rendering.");
+    }
+    if (sceneIndex) {
+      const chosenScene = bundledProject.scenes[sceneIndex - 1];
+      if (!chosenScene) throw new Error("Requested scene is missing from the portable audio bundle: " + sceneIndex);
+      bundledProject.scenes = [chosenScene];
+      bundledProject.caption = sceneIndex === 1 ? bundledProject.caption : false;
+      portableBundle.file("project.json", JSON.stringify(bundledProject));
+      console.log("Prepared a true one-scene audio bundle; retained the matching audio assets.");
+    }
+    importBuffer = await portableBundle.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
+  } else {
+    importBuffer = Buffer.from(projectText, "utf8");
+  }
   const importName = importAsAudioBundle ? "ara-studio-audio-project.ara-studio.zip" : (usingCheckpoint ? "ara-studio-project-checkpoint.json" : "episode-pilote-5-scenes.ara-studio.json");
   await projectInput.setInputFiles({
     name: importName,
