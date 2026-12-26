@@ -159,20 +159,17 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: legendes-roblox-voice-checkpoint
-          path: dist/video/ara-studio-project-checkpoint.json
+          path: |
+            dist/video/ara-studio-project-checkpoint.json
+            dist/video/ara-studio-audio-project.ara-studio.zip
           if-no-files-found: error
           retention-days: 2
 
-  render-scenes:
-    name: Rendre la scène ${{ matrix.scene }} séparément
+  render-mp4:
+    name: Rendre le film complet avec ses voix intégrées
     needs: prepare-voices
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        scene: [1, 2, 3, 4, 5]
+    timeout-minutes: 90
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -182,7 +179,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Télécharger le checkpoint vocal complet
+      - name: Télécharger le projet et les fichiers audio complets
         uses: actions/download-artifact@v4
         with:
           name: legendes-roblox-voice-checkpoint
@@ -198,65 +195,30 @@ jobs:
       - name: Vérifier la syntaxe du moteur de rendu
         run: node --check production/scripts/render-film.mjs
 
-      - name: Exporter uniquement la scène demandée
+      - name: Exporter le film complet en MP4
         env:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_WORKSPACE: ${{ github.workspace }}
           SKIP_VOICE_GENERATION: "1"
-          SCENE_INDEX: ${{ matrix.scene }}
+          AUDIO_BUNDLE: "1"
         run: node production/scripts/render-film.mjs
 
-      - name: Publier le MP4 de cette scène
-        uses: actions/upload-artifact@v4
-        with:
-          name: legendes-roblox-scene-${{ matrix.scene }}
-          path: dist/video/legendes-roblox-scene-0${{ matrix.scene }}.mp4
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Publier les diagnostics de cette scène
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: legendes-roblox-diagnostics-scene-${{ matrix.scene }}
-          path: |
-            dist/video/render-failure.png
-            dist/video/ara-studio-project-checkpoint.json
-          if-no-files-found: ignore
-          retention-days: 3
-
-  assemble-mp4:
-    name: Assembler et vérifier le film complet
-    needs: render-scenes
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Télécharger les cinq scènes rendues
-        uses: actions/download-artifact@v4
-        with:
-          pattern: legendes-roblox-scene-*
-          merge-multiple: true
-          path: dist/video
-
-      - name: Vérifier les cinq MP4 et assembler le film
-        run: |
-          set -euxo pipefail
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
-          cd dist/video
-          for scene in 01 02 03 04 05; do
-            test -s "legendes-roblox-scene-${scene}.mp4"
-            ffprobe -v error -show_entries stream=codec_type,codec_name,width,height -of compact "legendes-roblox-scene-${scene}.mp4"
-          done
-          printf "file '%s'\n"             "legendes-roblox-scene-01.mp4"             "legendes-roblox-scene-02.mp4"             "legendes-roblox-scene-03.mp4"             "legendes-roblox-scene-04.mp4"             "legendes-roblox-scene-05.mp4" > concat-list.txt
-          ffmpeg -y -f concat -safe 0 -i concat-list.txt -c copy -movflags +faststart legendes-roblox-pilote.mp4
-          test "$(stat -c%s legendes-roblox-pilote.mp4)" -gt 500000
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 legendes-roblox-pilote.mp4
-
-      - name: Publier le MP4 final vérifié
+      - name: Publier le MP4 final
         uses: actions/upload-artifact@v4
         with:
           name: legendes-roblox-episode-pilote-mp4
           path: dist/video/legendes-roblox-pilote.mp4
           if-no-files-found: error
           retention-days: 7
+
+      - name: Publier les diagnostics en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legendes-roblox-render-diagnostics
+          path: |
+            dist/video/render-failure.png
+            dist/video/ara-studio-project-checkpoint.json
+            dist/video/ara-studio-audio-project.ara-studio.zip
+          if-no-files-found: ignore
+          retention-days: 3
