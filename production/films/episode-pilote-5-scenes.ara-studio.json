@@ -12,7 +12,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": -1.1,
           "y": 0,
           "z": -4.6,
@@ -82,7 +82,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": 1.1,
           "y": 0,
           "z": -4.6,
@@ -152,7 +152,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "medium",
+          "detail": "high",
           "x": 0,
           "y": 0,
           "z": -3.8,
@@ -211,6 +211,141 @@
               "duration": 12,
               "move": false,
               "expression": "determined"
+            }
+          ]
+        },
+        {
+          "id": "classmate-01",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": -3,
+          "y": 0,
+          "z": -5,
+          "yaw": 0,
+          "params": {
+            "name": "Eli",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "short01",
+            "hairColor": "#292b35",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#f2b84b",
+                "color2": "#f2b84b"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "classmate-02",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": 3,
+          "y": 0,
+          "z": -5.2,
+          "yaw": 180,
+          "params": {
+            "name": "Lina",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#6a402b",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#45b8e8",
+                "color2": "#45b8e8"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
             }
           ]
         }
@@ -358,7 +493,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": 8.5,
           "y": 0,
           "z": -1.5,
@@ -428,7 +563,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": 14,
           "y": 0,
           "z": -1.5,
@@ -498,7 +633,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "medium",
+          "detail": "high",
           "x": 9.5,
           "y": 0,
           "z": 3.5,
@@ -551,6 +686,141 @@
               "duration": 12,
               "move": false,
               "expression": "afraid"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "classmate-03",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": 11.2,
+          "y": 0,
+          "z": 4.2,
+          "yaw": 0,
+          "params": {
+            "name": "Noah",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "short01",
+            "hairColor": "#292b35",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#db78bd",
+                "color2": "#db78bd"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "classmate-04",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": 13,
+          "y": 0,
+          "z": 4.8,
+          "yaw": 180,
+          "params": {
+            "name": "Inès",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#6a402b",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#67c78c",
+                "color2": "#67c78c"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
             },
             {
               "clip": "cheer",
@@ -704,7 +974,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": 8.5,
           "y": 0,
           "z": -1.5,
@@ -774,7 +1044,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": 14,
           "y": 0,
           "z": -1.5,
@@ -844,7 +1114,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "medium",
+          "detail": "high",
           "x": 9.5,
           "y": 0,
           "z": 3.5,
@@ -900,6 +1170,211 @@
             },
             {
               "clip": "clap",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "spectator-01",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": 6.2,
+          "y": 0,
+          "z": 4.6,
+          "yaw": 0,
+          "params": {
+            "name": "Sami",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "short01",
+            "hairColor": "#292b35",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#f2b84b",
+                "color2": "#f2b84b"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "spectator-02",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": 11,
+          "y": 0,
+          "z": 5.1,
+          "yaw": 180,
+          "params": {
+            "name": "Lina",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#6a402b",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#45b8e8",
+                "color2": "#45b8e8"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "spectator-03",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": 16.5,
+          "y": 0,
+          "z": 4.8,
+          "yaw": 0,
+          "params": {
+            "name": "Eden",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "short01",
+            "hairColor": "#292b35",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#f07858",
+                "color2": "#f07858"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
               "duration": 12,
               "move": false,
               "expression": "happy"
@@ -1050,7 +1525,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": -1.6,
           "y": 0,
           "z": 0.8,
@@ -1120,7 +1595,7 @@
         {
           "id": "kairo",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": 1.6,
           "y": 0,
           "z": 0.6,
@@ -1190,7 +1665,7 @@
         {
           "id": "maya",
           "preset": "The Schoolgirl",
-          "detail": "medium",
+          "detail": "high",
           "x": -2.3,
           "y": 0,
           "z": 1.2,
@@ -1249,6 +1724,141 @@
               "duration": 12,
               "move": false,
               "expression": "afraid"
+            }
+          ]
+        },
+        {
+          "id": "friend-01",
+          "preset": "The Schoolboy",
+          "detail": "high",
+          "x": -4.2,
+          "y": 0,
+          "z": 2.7,
+          "yaw": 0,
+          "params": {
+            "name": "Noah",
+            "ageYears": 18,
+            "gender": 1,
+            "hair": "short01",
+            "hairColor": "#292b35",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "suit_trousers",
+            "shoes": "sneakers",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#8b82e8",
+                "color2": "#8b82e8"
+              },
+              "suit_trousers": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              },
+              "sneakers": {
+                "pattern": "workwear",
+                "color": "#17191f",
+                "color2": "#17191f"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "id": "friend-02",
+          "preset": "The Schoolgirl",
+          "detail": "high",
+          "x": 4,
+          "y": 0,
+          "z": 2.9,
+          "yaw": 180,
+          "params": {
+            "name": "Inès",
+            "ageYears": 18,
+            "gender": 0,
+            "hair": "box_braids",
+            "hairColor": "#6a402b",
+            "outfit": "none",
+            "top": "school_shirt",
+            "bottom": "fitted_mini_skirt",
+            "shoes": "shoes01",
+            "accessories": [],
+            "garmentStyles": {
+              "school_shirt": {
+                "pattern": "solid",
+                "color": "#67c78c",
+                "color2": "#67c78c"
+              },
+              "fitted_mini_skirt": {
+                "pattern": "suiting",
+                "color": "#303c59",
+                "color2": "#303c59"
+              }
+            }
+          },
+          "beats": [
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "neutral"
+            },
+            {
+              "clip": "look_around",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "wave",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
+            },
+            {
+              "clip": "idle",
+              "duration": 12,
+              "move": false,
+              "expression": "surprised"
+            },
+            {
+              "clip": "cheer",
+              "duration": 12,
+              "move": false,
+              "expression": "happy"
             }
           ]
         }
@@ -1385,7 +1995,7 @@
         {
           "id": "nox",
           "preset": "The Schoolboy",
-          "detail": "medium",
+          "detail": "high",
           "x": -0.5,
           "y": 0,
           "z": 1.2,
@@ -1455,7 +2065,7 @@
         {
           "id": "director",
           "preset": "Businesswoman",
-          "detail": "medium",
+          "detail": "high",
           "x": 2,
           "y": 0,
           "z": 1.2,
