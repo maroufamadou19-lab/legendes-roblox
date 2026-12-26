@@ -155,6 +155,8 @@ try {
   if (process.env.VOICE_ONLY === "1") {
     console.log("Creating a portable Ara Studio audio bundle with every generated voice file.");
     await page.locator("#open-sound").click();
+    await page.locator("#sound-tab-music").click();
+    await page.locator("#sound-music-panel").waitFor({ state: "visible", timeout: 30000 });
     await page.locator("#sound-bundle").waitFor({ state: "visible", timeout: 30000 });
     const bundleDownloadPromise = page.waitForEvent("download", { timeout: 120000 });
     await page.locator("#sound-bundle").click();
