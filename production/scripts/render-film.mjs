@@ -5,7 +5,8 @@ import { resolve } from "node:path";
 const filmPath = "production/films/episode-pilote-5-scenes.ara-studio.json";
 const root = process.env.GITHUB_WORKSPACE || process.cwd();
 const outputDir = resolve(root, "dist/video");
-const output = resolve(outputDir, "legendes-roblox-pilote.mp4");
+const sceneIndex = Number(process.env.SCENE_INDEX || 0);
+const output = resolve(outputDir, sceneIndex ? `legendes-roblox-scene-${String(sceneIndex).padStart(2, "0")}.mp4` : "legendes-roblox-pilote.mp4");
 const checkpointPath = resolve(outputDir, "ara-studio-project-checkpoint.json");
 const projectFile = resolve(root, filmPath);
 
@@ -23,6 +24,25 @@ if (projectText) {
   }
 }
 if (!usingCheckpoint) projectText = await readFile(projectFile, "utf8");
+if (sceneIndex) {
+  if (!Number.isInteger(sceneIndex) || sceneIndex < 1 || sceneIndex > 5) {
+    throw new Error("SCENE_INDEX must be an integer from 1 to 5.");
+  }
+  const fullProject = JSON.parse(projectText);
+  if (!Array.isArray(fullProject.scenes) || fullProject.scenes.length !== 5) {
+    throw new Error("A complete five-scene project is required before segmented rendering.");
+  }
+  const selectedScene = fullProject.scenes[sceneIndex - 1];
+  if (!selectedScene) throw new Error("Requested scene does not exist: " + sceneIndex);
+  projectText = JSON.stringify({
+    ...fullProject,
+    // Ara Studio treats the first scene in an imported project as the title-card scene.
+    // Keep the title card only in segment 1 to avoid repeating it five times.
+    caption: sceneIndex === 1 ? fullProject.caption : false,
+    scenes: [selectedScene]
+  });
+  console.log(`Segmented render: scene ${sceneIndex}/5 — ${selectedScene.sceneName || "unnamed"}.`);
+}
 console.log(usingCheckpoint
   ? "Resuming from the saved five-scene project and French voice checkpoint."
   : "Starting from the source project; no complete voice checkpoint was found.");
@@ -74,8 +94,9 @@ try {
     };
   });
   console.log("Ara Studio import diagnostic:", JSON.stringify(importState));
-  if (importState.savedSceneCount !== 5) {
-    throw new Error("Ara Studio rejected the project import. Notice: " + (importState.notice || "no visible notice") + "; saved scenes: " + importState.savedSceneCount);
+  const expectedSceneCount = sceneIndex ? 1 : 5;
+  if (importState.savedSceneCount !== expectedSceneCount) {
+    throw new Error("Ara Studio rejected the project import. Notice: " + (importState.notice || "no visible notice") + "; expected scenes: " + expectedSceneCount + "; saved scenes: " + importState.savedSceneCount);
   }
 
   if (process.env.SKIP_VOICE_GENERATION !== "1") {
@@ -106,11 +127,11 @@ try {
   if (!checkpoint) throw new Error("Could not save the Ara Studio project checkpoint.");
   const parsedCheckpoint = JSON.parse(checkpoint);
   const missingVoices = parsedCheckpoint.scenes?.reduce((n, scene) => n + (scene.audio?.speech || []).filter(line => !line.asset).length, 0);
-  if (!Array.isArray(parsedCheckpoint.scenes) || parsedCheckpoint.scenes.length !== 5 || missingVoices !== 0) {
+  if (!Array.isArray(parsedCheckpoint.scenes) || parsedCheckpoint.scenes.length !== expectedSceneCount || missingVoices !== 0) {
     throw new Error("Voice checkpoint is incomplete; refusing to start the MP4 render.");
   }
   await writeFile(checkpointPath, checkpoint, "utf8");
-  console.log("VOICE_CHECKPOINT_READY scenes=5 missingVoices=0");
+  console.log("VOICE_CHECKPOINT_READY scenes=" + expectedSceneCount + " missingVoices=0");
 
   if (process.env.VOICE_ONLY === "1") {
     console.log("VOICE_STAGE_COMPLETE: checkpoint saved; MP4 export delegated to the next job.");
@@ -136,19 +157,19 @@ try {
     const button = document.querySelector("#start-export");
     return button && !button.disabled;
   }, null, { timeout: 60000 });
-  console.log("Starting five-scene MP4 render at " + chosenResolution.label + ".");
+  console.log("Starting " + (sceneIndex ? "scene " + sceneIndex + "/5" : "five-scene") + " MP4 render at " + chosenResolution.label + ".");
   await page.locator("#start-export").click();
   await page.waitForFunction(() => {
     const link = document.querySelector("#download-film");
     return link && !link.hidden && link.href.startsWith("blob:");
-  }, null, { timeout: 9000000 });
+  }, null, { timeout: 900000 });
   const downloadPromise = page.waitForEvent("download", { timeout: 120000 });
   await page.locator("#download-film").click();
   const download = await downloadPromise;
   await download.saveAs(output);
   const info = await stat(output);
   if (info.size < 500000) throw new Error(`The MP4 is unexpectedly small (${info.size} bytes).`);
-  console.log(`MP4_READY resolution=${chosenResolution.label} path=${output} bytes=${info.size}`);
+  console.log(`MP4_READY scene=${sceneIndex || "all"} resolution=${chosenResolution.label} path=${output} bytes=${info.size}`);
   }
 } catch (error) {
   await page.screenshot({ path: resolve(outputDir, "render-failure.png"), fullPage: true }).catch(() => {});
