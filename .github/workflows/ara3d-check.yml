@@ -228,7 +228,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: legendes-roblox-scene-${{ matrix.scene }}
-          path: dist/video/legendes-roblox-scene-${{ matrix.scene }}.mp4
+          path: dist/video/legendes-roblox-scene-0${{ matrix.scene }}.mp4
           if-no-files-found: error
           retention-days: 7
 
