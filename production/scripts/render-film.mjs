@@ -8,6 +8,7 @@ const outputDir = resolve(root, "dist/video");
 const sceneIndex = Number(process.env.SCENE_INDEX || 0);
 const output = resolve(outputDir, sceneIndex ? `legendes-roblox-scene-${String(sceneIndex).padStart(2, "0")}.mp4` : "legendes-roblox-pilote.mp4");
 const checkpointPath = resolve(outputDir, "ara-studio-project-checkpoint.json");
+const audioBundlePath = resolve(outputDir, "ara-studio-audio-project.ara-studio.zip");
 const projectFile = resolve(root, filmPath);
 
 await mkdir(outputDir, { recursive: true });
@@ -76,10 +77,13 @@ try {
     el.dataset.automationChangeSeen = "no";
     el.addEventListener("change", () => { el.dataset.automationChangeSeen = "yes"; }, { once: true });
   });
+  const importAsAudioBundle = process.env.AUDIO_BUNDLE === "1";
+  const importBuffer = importAsAudioBundle ? await readFile(audioBundlePath) : Buffer.from(projectText, "utf8");
+  const importName = importAsAudioBundle ? "ara-studio-audio-project.ara-studio.zip" : (usingCheckpoint ? "ara-studio-project-checkpoint.json" : "episode-pilote-5-scenes.ara-studio.json");
   await projectInput.setInputFiles({
-    name: usingCheckpoint ? "ara-studio-project-checkpoint.json" : "episode-pilote-5-scenes.ara-studio.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(projectText, "utf8")
+    name: importName,
+    mimeType: importAsAudioBundle ? "application/zip" : "application/json",
+    buffer: importBuffer
   });
   await page.waitForFunction(() => document.querySelector("#project-file")?.dataset.automationChangeSeen === "yes", null, { timeout: 30000 });
   await page.waitForFunction(() => document.querySelector("#project-file")?.getAttribute("aria-busy") !== "true", null, { timeout: 300000 });
@@ -103,6 +107,9 @@ try {
   }
   if (process.env.SKIP_VOICE_GENERATION === "1" && importState.missingVoices !== 0) {
     throw new Error("Imported scene is missing " + importState.missingVoices + " French voice assets.");
+  }
+  if (process.env.AUDIO_BUNDLE === "1" && !importName.endsWith(".ara-studio.zip")) {
+    throw new Error("The render job must import the portable audio bundle, not a JSON-only project.");
   }
 
   if (process.env.SKIP_VOICE_GENERATION !== "1") {
@@ -145,7 +152,20 @@ try {
   }
 
   if (process.env.VOICE_ONLY === "1") {
-    console.log("VOICE_STAGE_COMPLETE: checkpoint saved; MP4 export delegated to the next job.");
+    console.log("Creating a portable Ara Studio audio bundle with every generated voice file.");
+    await page.locator("#open-sound").click();
+    await page.locator("#sound-bundle").waitFor({ state: "visible", timeout: 30000 });
+    const bundleDownloadPromise = page.waitForEvent("download", { timeout: 120000 });
+    await page.locator("#sound-bundle").click();
+    const bundleDownload = await bundleDownloadPromise;
+    await bundleDownload.saveAs(audioBundlePath);
+    const bundleInfo = await stat(audioBundlePath);
+    const bundleBytes = await readFile(audioBundlePath);
+    if (bundleInfo.size < 1000 || bundleBytes.subarray(0, 2).toString("ascii") !== "PK") {
+      throw new Error("Ara Studio audio bundle is missing or invalid.");
+    }
+    console.log(`AUDIO_BUNDLE_READY path=${audioBundlePath} bytes=${bundleInfo.size}`);
+    console.log("VOICE_STAGE_COMPLETE: complete audio bundle saved; MP4 export delegated to the next job.");
   } else {
   console.log("Preparing MP4 export using a resolution actually offered by Ara Studio.");
   await page.getByRole("button", { name: /Export film/i }).click();
