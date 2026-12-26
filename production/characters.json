@@ -1,6 +1,6 @@
 {
   "series": "Légendes Roblox",
-  "format": "cinematic 3D animation",
+  "format": "Roblox blocky avatar animation (classic cubic proportions), not realistic human 3D",
   "aspect_ratio": "16:9",
   "language": "fr-FR",
   "characters": [
@@ -9,34 +9,52 @@
       "role": "protagonist",
       "visual": "Teenage Roblox-style humanoid, messy black hair, dark school uniform, reserved posture.",
       "signature": "Blue energy aura, initially subtle and controlled.",
-      "personality": ["quiet", "observant", "determined"]
+      "personality": [
+        "quiet",
+        "observant",
+        "determined"
+      ]
     },
     {
       "id": "kairo",
       "role": "rival",
       "visual": "Teenage Roblox-style humanoid, spiky hair, black and red school uniform, confident stance.",
       "signature": "Red energy aura.",
-      "personality": ["arrogant", "competitive", "provocative"]
+      "personality": [
+        "arrogant",
+        "competitive",
+        "provocative"
+      ]
     },
     {
       "id": "maya",
       "role": "ally",
       "visual": "Teenage Roblox-style humanoid, brown hair, neat school uniform, expressive face.",
       "signature": "Warm, reassuring presence.",
-      "personality": ["empathetic", "brave", "loyal"]
+      "personality": [
+        "empathetic",
+        "brave",
+        "loyal"
+      ]
     },
     {
       "id": "director",
       "role": "mentor",
       "visual": "Adult Roblox-style humanoid school director, formal dark clothing, composed expression.",
       "signature": "Knows the history of Nox's power.",
-      "personality": ["serious", "enigmatic", "protective"]
+      "personality": [
+        "serious",
+        "enigmatic",
+        "protective"
+      ]
     }
   ],
   "production_constraints": {
     "budget_eur": 0,
     "paid_services": false,
     "paid_credits": false,
-    "publishing_requires_user_approval": true
+    "publishing_requires_user_approval": true,
+    "roblox_style": "mandatory classic blocky avatars, plastic materials, simple faces, bright saturated colors",
+    "character_continuity": "all speaking and referenced characters must be visibly present in the corresponding shot; background classmates remain visible"
   }
 }
