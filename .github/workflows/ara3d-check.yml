@@ -141,7 +141,7 @@ jobs:
           google-chrome --version
           cd ..
 
-      - name: Générer les voix manquantes puis exporter en 480p
+      - name: Générer les voix manquantes puis exporter le MP4
         env:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_WORKSPACE: ${{ github.workspace }}
@@ -167,6 +167,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: legendes-roblox-episode-pilote-mp4
-          path: dist/video/legendes-roblox-pilote-480p.mp4
+          path: dist/video/legendes-roblox-pilote.mp4
           if-no-files-found: error
           retention-days: 7
