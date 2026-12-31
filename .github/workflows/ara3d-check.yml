@@ -165,7 +165,7 @@ jobs:
             dist/video/ara-studio-project-checkpoint.json
             dist/video/ara-studio-audio-project.ara-studio.zip
           if-no-files-found: error
-          retention-days: 2
+          retention-days: 7
 
   render-scenes:
     name: Exporter la scène ${{ matrix.scene }} indépendamment
@@ -174,7 +174,7 @@ jobs:
     timeout-minutes: 130
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 2
       matrix:
         scene: [1, 2, 3, 4, 5]
     steps:
@@ -186,11 +186,19 @@ jobs:
         with:
           node-version: 22
 
-      - name: Télécharger le projet et les voix françaises
-        uses: actions/download-artifact@v4
+      - name: Restaurer le checkpoint vocal français depuis le cache durable
+        uses: actions/cache/restore@v4
         with:
-          name: legendes-roblox-voice-checkpoint
-          path: dist/video
+          path: |
+            dist/video/ara-studio-project-checkpoint.json
+            dist/video/ara-studio-audio-project.ara-studio.zip
+          key: ara3d-voice-bundle-v2-${{ runner.os }}-${{ hashFiles('production/films/episode-pilote-5-scenes.ara-studio.json') }}
+
+      - name: Vérifier le checkpoint vocal avant rendu
+        run: |
+          set -euxo pipefail
+          test -s dist/video/ara-studio-project-checkpoint.json
+          test -s dist/video/ara-studio-audio-project.ara-studio.zip
 
       - name: Installer Playwright et JSZip
         run: |
